@@ -65,6 +65,7 @@ const viewpoints = [
         <p class="subject">À lire sur l’automatisation</p>
         <h2><a :href="automationArticle.url">{{ automationArticle.title }}</a></h2>
         <p>{{ automationArticle.summary }}</p>
+        <p v-if="automationArticle.response" class="response"><strong>{{ automationArticle.responseKind === 'source' ? 'Solution décrite' : 'Action SISR proposée' }}</strong> {{ automationArticle.response }}</p>
         <span class="metadata">
           {{ sources.get(automationArticle.sourceId)?.name }}
           · <time :datetime="automationArticle.publishedAt">{{ date.format(new Date(automationArticle.publishedAt)) }}</time>
@@ -104,7 +105,7 @@ const viewpoints = [
           </div>
           <h3><a :href="article.url">{{ article.title }}</a></h3>
           <p>{{ article.summary }}</p>
-          <p v-if="article.relevance" class="relevance"><strong>Piste SISR</strong> {{ article.relevance }}</p>
+          <p v-if="article.response" class="response"><strong>{{ article.responseKind === 'source' ? 'Solution décrite' : 'Action SISR proposée' }}</strong> {{ article.response }}</p>
         </article>
         <div v-if="!filtered.length" class="empty">
           <p v-if="feed.articles.length">Aucune publication ne correspond à ces filtres.</p>
@@ -126,7 +127,7 @@ const viewpoints = [
           <small>Heure de Paris</small>
         </p>
         <p>Chaque jour, une tâche planifiée lit les flux RSS francophones des éditeurs et des institutions. Elle classe les publications par mots-clés, élimine les doublons et compose un résumé à partir du texte publié par la source.</p>
-        <p>La piste SISR propose une question d’exploitation liée au thème. L’article d’origine permet de vérifier le contexte et les versions concernées.</p>
+        <p>Le résumé explique ce qui s’est passé. Il est accompagné de la solution décrite dans la publication ou d’une action d’exploitation proposée pour le contexte SISR. Le titre mène à la source.</p>
         <details>
           <summary>Sources suivies ({{ feed.sources.length }})</summary>
           <ul class="source-list">
@@ -218,8 +219,8 @@ const viewpoints = [
 .dispatch h3 a:hover, .source-link:hover, aside a:hover { color: var(--blue-2); text-decoration: underline; }
 .metadata { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem .8rem; }
 .subject { color: var(--blue-2); font-size: .9rem; font-weight: 700; }
-.relevance { color: var(--muted); }
-.relevance strong { color: var(--text); margin-right: .25rem; }
+.response { padding-left: .85rem; border-left: 2px solid #8a485a; color: var(--muted); }
+.response strong { display: block; color: var(--blue); font-size: .94rem; }
 .source-link, aside a { color: var(--blue-2); font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
 .feed-note { background: linear-gradient(165deg, #32151f, var(--panel) 70%); padding: clamp(1.2rem, 2.5vw, 2rem); border: 1px solid var(--line); border-top: 3px solid #995465; border-radius: .7rem; }
 .feed-note h2, .connections h2 { font-size: 1.55rem; }

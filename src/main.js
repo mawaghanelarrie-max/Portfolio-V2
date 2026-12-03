@@ -5,8 +5,9 @@ import { pages } from './data/pages'
 import './style.css'
 
 const views = import.meta.glob('./views/*View.vue')
-const routes = pages.map(({ path, view, title }) => ({
+const routes = pages.map(({ path, view, title, props }) => ({
   path,
+  props,
   component: views[`./views/${view}View.vue`],
   meta: { title },
 }))

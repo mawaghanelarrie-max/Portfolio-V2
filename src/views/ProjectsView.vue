@@ -1,5 +1,5 @@
 <script setup>
-import { projects } from '../data/projects'
+import { projects, reportHref } from '../data/projects'
 </script>
 
 <template>
@@ -8,8 +8,7 @@ import { projects } from '../data/projects'
       <p class="eyebrow">BTS SIO · Option SISR</p>
       <h1>Réalisations et dossier E5</h1>
       <p class="lead">
-        Du réseau Cisco au stockage partagé, mes réalisations en systèmes et réseaux.
-        Chaque projet réunit une fiche de présentation, le compte rendu complet en PDF et les compétences mobilisées pour l’épreuve E5.
+        {{ projects.length }} projets en systèmes, réseaux et support. Chaque fiche présente le besoin, les résultats et le compte rendu PDF du projet.
       </p>
     </div>
   </header>
@@ -20,8 +19,9 @@ import { projects } from '../data/projects'
         <p class="eyebrow">{{ project.category }}</p>
         <h2>{{ project.title }}</h2>
         <p class="case-summary">{{ project.summary }}</p>
+        <p v-if="project.documentNote" class="case-document-label">Support de laboratoire anonymisé</p>
         <div class="case-actions">
-          <a class="btn primary" :href="project.reportUrl" type="application/pdf">
+          <a class="btn primary" :href="reportHref(project)" type="application/pdf">
             Découvrir le compte rendu PDF<span class="visually-hidden"> — {{ project.title }}</span>
           </a>
           <RouterLink class="case-action" :to="'/projets/' + project.slug">
@@ -43,7 +43,7 @@ import { projects } from '../data/projects'
       <dl class="evidence-list">
         <div>
           <dt>Patrimoine informatique</dt>
-          <dd>La <RouterLink to="/projets/infrastructure-reseau">fiche Cisco</RouterLink> décrit les réseaux et les comptes du domaine. La <RouterLink to="/projets/serveur-nas">fiche NAS</RouterLink> détaille les ressources de stockage et leur état.</dd>
+          <dd>Le <RouterLink to="/projets/ad-dc">contrôleur de domaine</RouterLink> illustre la gestion d’un annuaire et de ses enregistrements DNS. La <RouterLink to="/projets/serveur-nas">fiche NAS</RouterLink> détaille les ressources de stockage et leur état.</dd>
         </div>
         <div>
           <dt>Incidents et assistance</dt>
@@ -51,15 +51,15 @@ import { projects } from '../data/projects'
         </div>
         <div>
           <dt>Présence en ligne d’une organisation</dt>
-          <dd>Une réalisation pour une organisation, avec son besoin de publication, la contribution apportée et le résultat, reste à documenter.</dd>
+          <dd>Le <RouterLink to="/projets/windows-server-2022">projet Windows Server</RouterLink> documente la configuration d’IIS. Pour illustrer la présence en ligne d’une organisation, il reste à décrire son besoin de publication, la contribution apportée et le résultat.</dd>
         </div>
         <div>
           <dt>Travail en mode projet</dt>
-          <dd>Les fiches décrivent les objectifs et les étapes techniques. Un planning daté, les tâches confiées et le bilan des écarts permettraient d’illustrer le suivi de projet.</dd>
+          <dd>La <RouterLink to="/projets/infrastructure-reseau">fiche Cisco</RouterLink> distingue ma contribution sur Windows Server de la réalisation collective. Un planning daté et un bilan des écarts compléteraient le suivi du projet.</dd>
         </div>
         <div>
           <dt>Services mis à disposition</dt>
-          <dd>Les comptes rendus <RouterLink to="/projets/infrastructure-reseau">Cisco</RouterLink> et <RouterLink to="/projets/infrastructure-proxmox">Proxmox</RouterLink> décrivent les tests d’accès au domaine, aux fichiers et aux services virtualisés.</dd>
+          <dd>Les comptes rendus <RouterLink to="/projets/infrastructure-reseau">Cisco</RouterLink> et <RouterLink to="/projets/infrastructure-proxmox">Proxmox</RouterLink> décrivent les tests d’accès aux services. Le <RouterLink to="/projets/mode-operatoire">guide du classeur de suivi</RouterLink> montre comment accompagner la prise en main d’un outil.</dd>
         </div>
         <div>
           <dt>Développement professionnel</dt>
@@ -80,6 +80,7 @@ import { projects } from '../data/projects'
 .case-card h2 { font-size: clamp(1.35rem, 2.5vw, 1.8rem); line-height: 1.16; margin: .25rem 0 .65rem; }
 .case-card .eyebrow { margin: 0 0 .55rem; }
 .case-summary, .evidence-section p, .evidence-list dd { color: var(--muted); line-height: 1.65; }
+.case-document-label { color: var(--blue); font-size: .9rem; }
 .case-action, .evidence-list a, .source { color: var(--blue-2, #a5dbf5); text-decoration: underline; text-underline-offset: .23em; }
 .case-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; margin-top: auto; padding-top: 1rem; }
 .case-action { font-weight: 650; }

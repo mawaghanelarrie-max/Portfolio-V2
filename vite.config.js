@@ -20,4 +20,7 @@ function pageEntryPoints() {
 export default defineConfig({
   plugins: [vue(), pageEntryPoints()],
   base: '/Portfolio-V2/',
+  define: {
+    'import.meta.env.VITE_PORTFOLIO_REVISION': JSON.stringify(process.env.GITHUB_SHA?.slice(0, 12) || ''),
+  },
 })

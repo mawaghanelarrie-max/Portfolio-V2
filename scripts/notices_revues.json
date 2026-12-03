@@ -1,0 +1,146 @@
+{
+  "https://blog.ovhcloud.com/fr/posts/choosing-cloud-region/": {
+    "feedFingerprint": "399da5fedee62e72d7f3",
+    "summary": "OVHcloud publie un guide de choix d’une région cloud avant la mise en production d’un service.",
+    "responseKind": "source",
+    "response": "Le guide propose de comparer la latence, les services disponibles, la résilience et les coûts dans chaque région envisagée."
+  },
+  "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1666/": {
+    "feedFingerprint": "92a39ade00ca85a59a0c",
+    "summary": "Le CERT-FR signale une faille dans Atmos Security Agent et Atmos Security Client sous Windows. Elle peut permettre une exécution de code à distance.",
+    "responseKind": "source",
+    "response": "L’avis vise les versions antérieures à 3.107.4 et renvoie au bulletin HPE Aruba pour obtenir le correctif."
+  },
+  "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1665/": {
+    "feedFingerprint": "68f4e97dac35a2d1f8a8",
+    "summary": "Le CERT-FR relaie une faille de FreeBSD susceptible d’accorder à un compte davantage de privilèges que prévu.",
+    "responseKind": "source",
+    "response": "Les installations dépourvues du dernier correctif sont concernées. Le CERT-FR renvoie au bulletin FreeBSD-SA-26:99 pour la mise à jour."
+  },
+  "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1664/": {
+    "feedFingerprint": "e03ba61d665fa7f006e5",
+    "summary": "Plusieurs failles touchent Shibboleth Identity Provider. Elles peuvent notamment compromettre la confidentialité des données et contourner la politique de sécurité.",
+    "responseKind": "source",
+    "response": "Le CERT-FR vise les versions antérieures à 5.3.0 et renvoie au bulletin Shibboleth pour les correctifs."
+  },
+  "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1662/": {
+    "feedFingerprint": "2c0eb12962ad9b95b9b1",
+    "summary": "Une faille de Splunk Observability Synthetic Monitoring expose les installations concernées à un risque d’exécution de code à distance.",
+    "responseKind": "source",
+    "response": "L’avis concerne les versions antérieures à 2.0.4. Il renvoie au bulletin SVD-2026-1201 de Splunk pour le correctif."
+  },
+  "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1660/": {
+    "feedFingerprint": "dc3859889ebca417e469",
+    "summary": "Plusieurs failles du service d’authentification Secure SignIn de Synology peuvent interrompre le service et compromettre les données d’un NAS.",
+    "responseKind": "source",
+    "response": "Pour DSM 7.2, 7.3 et 7.4, le CERT-FR vise les versions de Secure SignIn Service antérieures à 1.1.7-0455 et renvoie au correctif Synology."
+  },
+  "https://gblogs.cisco.com/fr/?p=38253": {
+    "feedFingerprint": "36c03d6233e80e91f196",
+    "summary": "Cisco élargit la gamme de commutateurs Catalyst C9350 avec cinq modèles et un nouveau module de liaison montante.",
+    "responseKind": "source",
+    "response": "Cisco indique que les nouveaux modèles fibre peuvent être empilés avec les modèles cuivre pour réunir les deux types de raccordement."
+  },
+  "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/extinction-des-reseaux-mobiles-2g-et-3g-271126.html": {
+    "feedFingerprint": "c59f5efe42b796d30642",
+    "summary": "L’Arcep publie ses recommandations sur la fermeture de la 3G. Les calendriers annoncés s’échelonnent de 2028 à fin 2029 selon l’opérateur.",
+    "responseKind": "sisr",
+    "response": "Recenser les équipements dépendant de la 3G, relever l’opérateur de chaque carte SIM et tester un remplacement sur un site pilote avant son échéance."
+  },
+  "https://blog.ovhcloud.com/fr/posts/vmware-cloud-foundation-vsan-storage/": {
+    "feedFingerprint": "b28169597a0345791325",
+    "summary": "OVHcloud décrit les changements de stockage de VMware Cloud Foundation 9.1, dont Auto-RAID par défaut et la déduplication globale dans vSAN ESA.",
+    "responseKind": "sisr",
+    "response": "Comparer la capacité utile avant et après déduplication sur un volume de test et vérifier la restauration d’une machine virtuelle."
+  },
+  "https://blog.cloudflare.com/fr-fr/java4shell-waf-protection/": {
+    "feedFingerprint": "0304aa81b412ea8851d3",
+    "summary": "Cloudflare décrit une faille du décodeur Base64 d’OpenJDK pouvant permettre une exécution de code à distance.",
+    "responseKind": "source",
+    "response": "Cloudflare recommande de corriger les environnements Java. Ses six règles WAF gérées sont disponibles sur les offres payantes et journalisent les correspondances par défaut."
+  },
+  "https://blog.cloudflare.com/fr-fr/quad9-withdrawal-from-france/": {
+    "feedFingerprint": "80c87fb306e990ecab76",
+    "summary": "Cloudflare rapporte que Quad9 a annoncé le retrait de son résolveur DNS public de France à la suite d’une obligation de blocage.",
+    "responseKind": "sisr",
+    "response": "Repérer les serveurs et baux DHCP qui utilisent Quad9, puis tester le résolveur de secours depuis chaque site."
+  },
+  "https://blog.ovhcloud.com/fr/posts/open-source-llm-hosting-options/": {
+    "feedFingerprint": "7077bc97a9b41360eda6",
+    "summary": "OVHcloud compare trois façons d’héberger un modèle de langage ouvert : API à la demande, GPU managé et déploiement sur Kubernetes.",
+    "responseKind": "sisr",
+    "response": "Tester la même charge sur deux options et relever le délai de réponse, le coût et le travail d’administration avant de choisir."
+  },
+  "https://blog.ovhcloud.com/fr/posts/scality-ring-opcp-core-certification/": {
+    "feedFingerprint": "2ffc454e3dd398eb5902",
+    "summary": "OVHcloud annonce la certification de Scality RING sur sa plateforme OPCP Core. Le stockage objet compatible S3 peut ainsi être déployé dans le centre de données du client.",
+    "responseKind": "sisr",
+    "response": "Vérifier sur un espace de test qu’une application existante peut déposer, relire et restaurer ses objets avec les droits prévus."
+  },
+  "https://blog.cloudflare.com/fr-fr/ddos-threat-report-2026-q3/": {
+    "feedFingerprint": "48810966abff443d664e",
+    "summary": "Cloudflare indique avoir atténué en moyenne plus de 8 200 attaques DDoS par heure au troisième trimestre 2026 et observe des attaques plus brèves et plus fréquentes.",
+    "responseKind": "sisr",
+    "response": "Vérifier que les intervalles de mesure permettent de repérer une saturation brève et tester la procédure d’alerte avec le fournisseur d’accès."
+  },
+  "https://gblogs.cisco.com/fr/?p=38240": {
+    "feedFingerprint": "e1ea2f32d2ef5fa7958f",
+    "summary": "Cisco annonce que les routeurs Secure Router 8100 prennent aussi en charge le mode SD-WAN à partir d’IOS XE 26.2.1.",
+    "responseKind": "sisr",
+    "response": "Avant une migration, confirmer le modèle et la version IOS XE du routeur, puis tester le basculement des liaisons et le retour en mode initial en laboratoire."
+  },
+  "https://blog.cloudflare.com/fr-fr/full-transaction-waf/": {
+    "feedFingerprint": "fede40575742457b761e",
+    "summary": "Cloudflare étend son pare-feu applicatif à l’analyse d’une transaction HTTP complète. La détection peut désormais tenir compte de la réponse du serveur.",
+    "responseKind": "source",
+    "response": "L’outil met en relation la requête et sa réponse pour distinguer une simple tentative d’une exposition de données ou d’un effet observé sur le service."
+  },
+  "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/fibre-optique-151026.html": {
+    "feedFingerprint": "42ab202915b8a0f978ee",
+    "summary": "L’Arcep publie un modèle de coûts et un projet de lignes directrices tarifaires pour les réseaux en fibre optique d’initiative publique.",
+    "responseKind": "sisr",
+    "response": "Pour un projet de raccordement multisite, séparer les frais d’installation des abonnements et consigner les hypothèses dans le budget réseau."
+  },
+  "https://blog.cloudflare.com/fr-fr/one-observability-platform/": {
+    "feedFingerprint": "3fe83b146e83f254922b",
+    "summary": "Cloudflare annonce huit évolutions de sa plateforme d’observabilité, dont une vue commune pour les journaux Workers et Log Explorer.",
+    "responseKind": "source",
+    "response": "La même interface permet de passer des événements HTTP aux journaux du pare-feu ou des applications pour examiner un incident sur plusieurs services."
+  },
+  "https://gblogs.cisco.com/fr/?p=38208": {
+    "feedFingerprint": "728888c2974845b1b4fb",
+    "summary": "Cisco publie Catalyst Center 3.2.3 et annonce de nouveaux moyens de suivre la conformité des équipements du réseau.",
+    "responseKind": "source",
+    "response": "Le tableau de conformité distingue les écarts de configuration, de matériel ou de logiciel et les vulnérabilités. Il permet de traiter plusieurs écarts à la fois."
+  },
+  "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/extinction-des-reseaux-mobiles-2g-et-3g-240926.html": {
+    "feedFingerprint": "6cad4ccb461c46aa501f",
+    "summary": "L’observatoire de l’Arcep dénombre encore 1,7 million de terminaux 2G actifs en France métropolitaine à la fin de juin 2026.",
+    "responseKind": "sisr",
+    "response": "Identifier les alarmes, passerelles et équipements isolés encore en 2G, puis vérifier leur fonctionnement sur le réseau de remplacement."
+  },
+  "https://gblogs.cisco.com/fr/?p=37876": {
+    "feedFingerprint": "7b5be1b2ef3b30939854",
+    "summary": "Cisco présente les notifications de Meraki par webhook pour recevoir les changements du réseau au moment où ils surviennent.",
+    "responseKind": "source",
+    "response": "L’administrateur peut abonner son outil de supervision aux événements utiles et réduire les interrogations périodiques de l’API du tableau de bord."
+  },
+  "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/marche-du-haut-et-du-tres-haut-debit-fixe-100926.html": {
+    "feedFingerprint": "03e8665cd238d14dba32",
+    "summary": "À fin juin 2026, l’Arcep compte 43,1 millions de locaux raccordables à la fibre sur 45,2 millions en France, soit 95,3 %.",
+    "responseKind": "sisr",
+    "response": "Vérifier l’éligibilité de chaque adresse professionnelle avant de planifier un déploiement et conserver une liaison de secours jusqu’au test de réception."
+  },
+  "https://gblogs.cisco.com/fr/?p=38146": {
+    "feedFingerprint": "05796b34c62b37f5b0a8",
+    "summary": "Cisco France décrit comment planifier la disponibilité du Wi-Fi sur un réseau de campus, notamment pour l’adapter aux horaires d’enseignement.",
+    "responseKind": "source",
+    "response": "Sur un contrôleur Catalyst 9800, Cisco présente un profil de calendrier qui définit les plages de disponibilité du réseau sans fil."
+  },
+  "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/reseaux-en-fibre-optique-210726.html": {
+    "feedFingerprint": "67709aaa2e061081b0e1",
+    "summary": "Dans sa huitième édition, l’observatoire fibre de l’Arcep mesure un taux moyen mensuel de pannes proche de 0,12 % et environ 6 % d’échecs au raccordement.",
+    "responseKind": "sisr",
+    "response": "Suivre séparément les pannes après mise en service et les raccordements échoués, puis comparer leur évolution par site et par opérateur."
+  }
+}

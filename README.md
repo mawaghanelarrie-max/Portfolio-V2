@@ -16,19 +16,22 @@ Puis ouvrir l'URL locale affichée par Vite.
 - Accueil
 - Profil
 - Compétences illustrées par les fiches de projets
-- Dossier E5 et trois réalisations imprimables
+- Dossier E5 et fiches de réalisation imprimables
 - Veille technologique
 - Contact
 
 ## Remplacer un compte rendu E5
 
-Chaque bouton « Découvrir le compte rendu PDF » ouvre un fichier du dossier [public/comptes-rendus](public/comptes-rendus). Pour publier une nouvelle version, remplacer le PDF correspondant en gardant son nom, puis valider la modification sur `main`. GitHub Pages actualise le bouton de la liste et celui de la fiche en une seule publication.
+Chaque fiche ouvre son propre fichier du dossier [public/comptes-rendus](public/comptes-rendus). La fiche « TP Infrastructure » utilise la version illustrée du rapport transmis en deux éditions. Pour mettre un document à jour, remplacer sa copie publique anonymisée en gardant le même nom de fichier, puis valider sur `main`. Les boutons de la liste et de la fiche ouvriront la nouvelle édition.
 
 | Fiche | Nom du fichier |
 | --- | --- |
 | Infrastructure réseau Cisco | `infrastructure-reseau.pdf` |
 | Infrastructure Proxmox | `infrastructure-proxmox.pdf` |
 | Serveur NAS | `serveur-nas.pdf` |
+| Contrôleur de domaine | `ad-dc.pdf` |
+| Services Windows Server 2022 | `windows-server-2022.pdf` |
+| Mode opératoire du suivi des factures | `mode-operatoire.pdf` |
 
 ## Veille
 
@@ -45,7 +48,9 @@ Axes :
 
 ### Collecte automatique
 
-GitHub Actions interroge chaque jour à **05 h 23 UTC** les flux RSS francophones de Cisco France, Cloudflare, OVHcloud, du CERT-FR et de l’Arcep. Le programme sélectionne les sujets SISR dans le titre et le descriptif, rapproche les articles par URL et retient jusqu’à cinq nouvelles ou anciennes publications par source sur les 180 derniers jours. Les résumés sont produits localement à partir des textes des flux. Les questions de lecture SISR dépendent du thème.
+GitHub Actions interroge chaque jour à **05 h 23 UTC** les flux RSS francophones de Cisco France, Cloudflare, OVHcloud, du CERT-FR et de l’Arcep. Le programme sélectionne les sujets SISR dans le titre et le descriptif, rapproche les articles par URL et retient jusqu’à cinq publications par source sur les 180 derniers jours. Chaque notice résume l’événement. Une seconde phrase présente une réponse documentée par la source ou une action SISR explicitement proposée par le portfolio.
+
+Le collecteur recherche les mesures décrites dans les textes syndiqués et lit, si nécessaire, la rubrique « Solutions » des avis structurés du CERT-FR. Il vérifie la cohérence des seuils de version entre produits avant d’en annoncer un. Les synthèses relues des articles de la première édition figurent dans `scripts/notices_revues.json`, associées à leur URL et à l’empreinte du titre et du chapeau. La mise à jour automatique reprend si le flux modifie ces éléments. Une ancienne notice conservée reçoit aussi une action lorsque sa source la retire du flux.
 
 Le workflow `Deploy Portfolio V2` récupère le dernier `actualites.json` publié à la racine du site, le fusionne avec les nouveautés, construit le portfolio et le republie sur GitHub Pages. Au premier déploiement, il part de `src/data/actualites.json`. Une panne de flux conserve ses articles et met à jour son état. Si aucun flux ne répond, la date de dernière collecte réussie reste inchangée. Si une panne empêche de relire l’historique publié ou de construire le site, la version en ligne reste disponible.
 

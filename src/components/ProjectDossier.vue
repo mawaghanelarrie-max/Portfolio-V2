@@ -1,4 +1,6 @@
 <script setup>
+import { reportHref } from '../data/projects'
+
 defineProps({ project: { type: Object, required: true } })
 
 function printReport() {
@@ -13,7 +15,8 @@ function printReport() {
       <p class="eyebrow">{{ project.category }}</p>
       <h1>{{ project.title }}</h1>
       <p class="lead">{{ project.summary }}</p>
-      <a class="btn primary report-link" :href="project.reportUrl" type="application/pdf">
+      <p v-if="project.documentNote" class="document-note">{{ project.documentNote }}</p>
+      <a class="btn primary report-link" :href="reportHref(project)" type="application/pdf">
         Découvrir le compte rendu PDF
       </a>
     </div>
@@ -32,9 +35,13 @@ function printReport() {
         <h2>Besoin initial</h2>
         <p>{{ project.context }}</p>
       </section>
-      <section>
+      <section v-if="project.contribution">
+        <h2>Ma contribution</h2>
+        <p>{{ project.contribution }}</p>
+      </section>
+      <section v-if="project.architecture?.length">
         <h2>Architecture</h2>
-        <figure class="topology">
+        <figure v-if="project.diagram" class="topology">
           <figcaption>Schéma logique reconstitué d’après le compte rendu</figcaption>
           <div class="topology-node">{{ project.diagram.origin }}</div>
           <div class="topology-link">{{ project.diagram.link }}</div>
@@ -60,7 +67,7 @@ function printReport() {
           <li v-for="step in project.implementation" :key="step">{{ step }}</li>
         </ol>
       </section>
-      <section>
+      <section v-if="project.observation">
         <h2>{{ project.observationTitle }}</h2>
         <p>{{ project.observation }}</p>
         <a v-if="project.reference" class="case-link" :href="project.reference.url">{{ project.reference.label }}</a>
@@ -76,14 +83,14 @@ function printReport() {
       </section>
       <section class="dossier-e5">
         <p class="eyebrow">Épreuve E5</p>
-        <h2>Compétences mobilisées</h2>
+        <h2>{{ project.documentNote ? 'Lien avec les compétences E5' : 'Compétences mobilisées' }}</h2>
         <dl>
           <div v-for="[title, detail] in project.e5" :key="title">
             <dt>{{ title }}</dt>
             <dd>{{ detail }}</dd>
           </div>
         </dl>
-        <h3>Traces à joindre</h3>
+        <h3>Éléments de preuve et compléments</h3>
         <p>{{ project.evidence }}</p>
         <RouterLink class="case-link" to="/projets">Consulter la synthèse des réalisations</RouterLink>
       </section>
@@ -93,6 +100,7 @@ function printReport() {
 
 <style scoped>
 .dossier-hero h1 { max-width: 20ch; }
+.document-note { max-width: 68ch; margin: 1rem 0 0; color: var(--muted); line-height: 1.55; }
 .report-link { margin-top: 1.25rem; }
 .dossier-hero .eyebrow { margin-top: 2rem; }
 .case-link, .print-case { color: var(--blue-2, #a5dbf5); font-weight: 650; }

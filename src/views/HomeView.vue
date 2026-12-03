@@ -5,7 +5,7 @@ import { projects } from '../data/projects'
 import feed from '../data/actualites.json'
 import heroImage from '../assets/baie-reseau.webp'
 
-const projectIcons = { 'infrastructure-reseau': 'network', 'infrastructure-proxmox': 'layers', 'serveur-nas': 'disk' }
+const projectIcons = { 'infrastructure-reseau': 'network', 'infrastructure-proxmox': 'layers', 'serveur-nas': 'disk', 'ad-dc': 'network', 'windows-server-2022': 'layers', 'mode-operatoire': 'folder' }
 const sources = new Map(feed.sources.map(s => [s.id, s.name]))
 const latest = feed.articles.filter((item, index, list) => list.findIndex(other => other.sourceId === item.sourceId) === index).slice(0, 3)
 const formatDate = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Paris' })
@@ -53,10 +53,12 @@ const formatDate = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'sh
       </div>
       <div v-if="latest.length" class="news-list">
         <h3>Dernières publications par source</h3>
-        <a v-for="item in latest" :key="item.id" :href="item.url">
+        <article v-for="item in latest" :key="item.id">
           <span class="news-meta">{{ sources.get(item.sourceId) }} <span aria-hidden="true">/</span> <time :datetime="item.publishedAt">{{ formatDate.format(new Date(item.publishedAt)) }}</time></span>
-          <strong>{{ item.title }}</strong>
-        </a>
+          <h4><a :href="item.url">{{ item.title }}</a></h4>
+          <p>{{ item.summary }}</p>
+          <p v-if="item.response" class="news-response"><strong>{{ item.responseKind === 'source' ? 'Solution décrite' : 'Action SISR proposée' }}</strong> · {{ item.response }}</p>
+        </article>
       </div>
     </div>
   </section>

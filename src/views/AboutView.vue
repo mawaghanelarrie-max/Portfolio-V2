@@ -6,7 +6,7 @@
   </div></section>
   <section class="section"><div class="container two-columns">
     <article class="content-card"><h2>Mon parcours en SISR</h2>
-      <p>Mes travaux de formation vont de la segmentation d’un réseau Cisco au partage de fichiers sur un NAS. Avec Proxmox, j’ai réuni plusieurs services dans une même infrastructure virtualisée et recherché l’origine de problèmes de connectivité.</p>
+      <p>Dans le projet réseau Cisco, j’ai pris en charge Windows Server, Active Directory et DNS au sein du groupe. Dans le TP Infrastructure, mon volet Windows s’intégrait à une maquette Proxmox où plusieurs machines se partageaient les services du réseau.</p>
       <RouterLink class="text-link" to="/projets">Parcourir mes réalisations</RouterLink>
     </article>
     <article class="content-card"><h2>Mon objectif professionnel</h2>

@@ -37,16 +37,11 @@ SOURCES = (
 
 # Le classement utilise le titre en priorité puis le descriptif. L'ordre départage les égalités.
 TOPICS = (
-    ("Supervision et observabilité", r"observabilit\w*|observability|telemetrie|supervision|monitoring|metriques",
-     "Quelles mesures ou alertes permettraient de vérifier la disponibilité du service ?"),
-    ("Automatisation réseau", r"automatis\w* (?:\w+[ ’']+){0,3}(?:administration|reseaux?|infrastructure|deploiement|configuration|provisionnement|operations?)|orchestrat\w*|gitops|ansible|sdn|sd-wan|agenticops|api.{0,30}(?:reseau|meraki)|cli agentique|reseaux? autonomes?|aiops",
-     "Comment tester un changement de configuration et prévoir un retour arrière avant son déploiement ?"),
-    ("Cloud et virtualisation", r"virtualis\w*|kubernetes|vmware|proxmox|region cloud|cloud prive|cloud public|infrastructure cloud|stockage|sauvegarde|datacenter|centre de donnees|centres de donnees",
-     "Quelles ressources faut-il dimensionner, sauvegarder et restaurer pour maintenir le service ?"),
-    ("Sécurité des infrastructures", r"zero trust|pare-feu|firewall|ddos|authentification|vpn|waf|dnssec|controle d.acces|gestion des identites",
-     "Quels équipements sont concernés et où vérifier les versions, les règles d’accès et les correctifs ?"),
-    ("Réseaux et télécoms", r"\b[456]g\b|wi-?fi|fibre|routage|routeurs?|commutateurs?|switch\w*|ethernet|bgp|ipv[46]|dns|latence|reseaux? mobiles?|operateurs? telecom|networking",
-     "Quel changement attendre pour la connectivité, le débit ou la redondance d’un site ?"),
+    ("Supervision et observabilité", r"observabilit\w*|observability|telemetrie|supervision|monitoring|metriques"),
+    ("Automatisation réseau", r"automatis\w* (?:\w+[ ’']+){0,3}(?:administration|reseaux?|infrastructure|deploiement|configuration|provisionnement|operations?)|orchestrat\w*|gitops|ansible|sdn|sd-wan|agenticops|api.{0,30}(?:reseau|meraki)|cli agentique|reseaux? autonomes?|aiops"),
+    ("Cloud et virtualisation", r"virtualis\w*|kubernetes|vmware|proxmox|region cloud|cloud prive|cloud public|infrastructure cloud|stockage|sauvegarde|datacenter|centre de donnees|centres de donnees"),
+    ("Sécurité des infrastructures", r"zero trust|pare-feu|firewall|ddos|authentification|vpn|waf|dnssec|controle d.acces|gestion des identites"),
+    ("Réseaux et télécoms", r"\b[456]g\b|wi-?fi|fibre|routage|routeurs?|commutateurs?|switch\w*|ethernet|bgp|ipv[46]|dns|latence|reseaux? mobiles?|operateurs? telecom|networking"),
 )
 CERT_SCOPE = re.compile(r"\b(?:cisco|aruba|juniper|forti\w*|palo alto|netgear|citrix|openvpn|openssh|freeradius|active directory|samba|synology|proxmox|vmware|xenserver|veeam|linux|freebsd|glpi|splunk|shibboleth|bind|windows server)\b")
 PROMOTION = re.compile(r"inscriptions? ouvert|quelques places|inscrivez-vous|partenariat strategique|calendrier de l.avent")
@@ -64,7 +59,8 @@ FACT_VERB = re.compile(
     r"\b(?:est|sont|sera|seront|etaient|publie(?:nt)?|dispose(?:nt)?|permet(?:tent)?|peut|peuvent|"
     r"annonce(?:nt)?|inclut|incluent|integre(?:nt)?|ajoute(?:nt)?|prend|prennent|obtient|"
     r"represente(?:nt)?|supporte(?:nt)?|reunit|regroupe(?:nt)?|fournit|repose(?:nt)?|atteint|"
-    r"offre(?:nt)?|reduit|devient|propose(?:nt)?|ont|elargit|constate(?:nt)?|doivent|vise(?:nt)?)\b"
+    r"offre(?:nt)?|reduit|devient|propose(?:nt)?|ont|elargit|constate(?:nt)?|doivent|vise(?:nt)?|"
+    r"recommande(?:nt)?|preconise(?:nt)?|conseille(?:nt)?|corrige(?:nt)?|retablit|deploie(?:nt)?)\b"
 )
 UNSAFE_OR_CODE = re.compile(
     r"https?://|[^a-z]/(?:api|etc|usr)/|[{}`<>]|\b(?:payload|exploit code|shellcode|proof of concept|"
@@ -73,6 +69,48 @@ UNSAFE_OR_CODE = re.compile(
 LIMIT_PER_SOURCE = 5
 MAX_AGE = timedelta(days=180)
 OUTPUT = Path(__file__).resolve().parents[1] / "src/data/actualites.json"
+REVIEWED = json.loads(Path(__file__).with_name("notices_revues.json").read_text(encoding="utf-8"))
+
+# Propositions pour l'administrateur lorsque les textes de l'éditeur ne donnent pas de réponse explicite.
+ACTIONS = (
+    (r"\bdns\b|resolveur", "Identifier les résolveurs utilisés par les postes et tester la résolution de noms avec le serveur de secours."),
+    (r"\bwaf\b|pare-feu", "Sauvegarder la politique actuelle et tester le changement sur un service pilote en contrôlant les refus dans les journaux."),
+    (r"\bddos\b", "Comparer le trafic au niveau habituel et vérifier que l’équipe d’astreinte reçoit une alerte en cas de saturation."),
+    (r"\b[23456]g\b|reseaux? mobiles?", "Inventorier les terminaux concernés et tester la continuité d’un service avec une liaison mobile de remplacement."),
+    (r"fibre|raccordement", "Vérifier l’état du raccordement du site, mesurer le débit disponible et consigner le résultat dans le dossier réseau."),
+    (r"wi-?fi|sans fil", "Sur un point d’accès pilote, tester la connexion d’un poste autorisé puis vérifier les journaux d’association."),
+    (r"authentification|identit\w*|shibboleth", "Tester l’accès avec un compte aux droits limités et vérifier que les refus apparaissent dans le journal d’authentification."),
+    (r"\bapi\b|webhook|gitops|automatis\w*", "Rejouer le changement sur un équipement de test, comparer la configuration obtenue à celle attendue et vérifier la procédure de retour arrière."),
+    (r"stockage|sauvegarde|vmdk|scality|vSAN", "Restaurer un jeu de données sur un espace distinct et vérifier son intégrité avant de modifier le stockage en production."),
+    (r"\bcloud\b|kubernetes|virtualis\w*", "Déployer une instance de test, mesurer ses temps de réponse et vérifier la disponibilité du service après son redémarrage."),
+    (r"observabilit\w*|supervision|telemetrie|journaux|monitoring", "Provoquer une indisponibilité planifiée sur un service de test et vérifier l’heure de détection et la réception de l’alerte."),
+    (r"routeurs?|commutateurs?|switch\w*|sd-wan", "Exporter la configuration d’un équipement pilote, tester la nouvelle fonction puis vérifier que le chemin de secours transporte encore le trafic."),
+)
+SOURCE_MEASURE = re.compile(
+    r"\b(?:recommande(?:nt)?|preconise(?:nt)?|conseille(?:nt)?|a publie \w+ (?:correctifs?|mises? a jour|regles?)|"
+    r"corrige|retablit|a deploye|a mis en place|permet(?:tent)? (?:desormais )?(?:de |d.)(?:detecter|filtrer|"
+    r"restaurer|isoler|verifier|surveiller|securiser|reduire|desactiver|activer|centraliser|bloquer))\b"
+)
+
+
+def proposed_response(article):
+    if article["sourceId"] == "cert-fr":
+        return "Comparer l’inventaire et les versions installées à la liste de l’avis, puis tester le correctif applicable avant son déploiement."
+    text = normalize(article["title"] + " " + article["summary"])
+    for pattern, response in ACTIONS:
+        if re.search(pattern, text, re.I):
+            return response
+    return "Identifier dans l’inventaire les équipements concernés, reproduire la modification sur un poste de test puis documenter le résultat."
+
+
+def enrich(article):
+    result = {key: value for key, value in article.items() if key != "relevance"}
+    reviewed = REVIEWED.get(article["url"])
+    if reviewed and result.get("feedFingerprint", reviewed["feedFingerprint"]) == reviewed["feedFingerprint"]:
+        result.update(reviewed)
+    if not result.get("response") or result.get("responseKind") not in {"source", "sisr"}:
+        result.update(response=proposed_response(result), responseKind="sisr")
+    return result
 
 
 def normalize(text):
@@ -149,6 +187,9 @@ def summarize(source, title, description, item):
     if source.id == "cert-fr":
         effect = re.search(r"permet(?:tent)? à un attaquant de provoquer ([^.]+)\.", description)
         if effect:
+            product = re.search(r"vulnérabilités? (?:dans|affectant) (.+?)\s*\(\d{1,2} .+? \d{4}\)\s*$", title, re.I)
+            if product:
+                return f"Le CERT-FR signale une ou plusieurs failles dans {product[1]}. Les risques décrits incluent {effect[1]}."
             return "Selon l’avis, les conséquences possibles incluent " + effect[1] + "."
     factors = re.match(r"([^:!?]{10,100})\s*:\s*découvrez les (\d+|quatre) critères pour ([^.]+)", description, re.I)
     if factors:
@@ -186,6 +227,15 @@ def summarize(source, title, description, item):
     return best
 
 
+def documented_response(summary, description, item):
+    blocks = [description, *paragraphs(item.findtext("{*}encoded", ""))[:40]]
+    for block in blocks:
+        for sentence in fact_candidates(block):
+            if sentence != summary and SOURCE_MEASURE.search(normalize(sentence)):
+                return sentence
+    return ""
+
+
 def article_url(item, source):
     host = urlsplit(source.url).hostname.removeprefix("www.")
     for field in ("link", "guid"):
@@ -221,11 +271,14 @@ def parse_feed(source, data, now):
         summary = summarize(source, title, description, item)
         if not summary:
             continue
-        articles.append({
+        response = documented_response(summary, description, item)
+        fingerprint = hashlib.sha256((title + "\n" + description).encode()).hexdigest()[:20]
+        articles.append(enrich({
             "id": hashlib.sha256(url.encode()).hexdigest()[:20],
             "sourceId": source.id, "title": title, "summary": summary, "url": url,
-            "publishedAt": iso(published), "category": topic[0], "relevance": topic[2],
-        })
+            "publishedAt": iso(published), "category": topic[0], "feedFingerprint": fingerprint,
+            "response": response, "responseKind": "source" if response else "sisr",
+        }))
     return articles
 
 
@@ -233,9 +286,9 @@ def iso(date):
     return date.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
-def fetch(source):
-    request = Request(urljoin(source.url, source.feed), headers={"User-Agent": "Portfolio-SISR/1.0"})
-    with urlopen(request, timeout=16) as response:
+def fetch_url(url, timeout=16):
+    request = Request(url, headers={"User-Agent": "Portfolio-SISR/1.0"})
+    with urlopen(request, timeout=timeout) as response:
         limit = 4 * 1024 * 1024
         data = response.read(limit + 1)
         if len(data) > limit:
@@ -243,10 +296,58 @@ def fetch(source):
         return data
 
 
-def collect(previous, now, fetch_feed=fetch):
+def fetch(source):
+    return fetch_url(urljoin(source.url, source.feed))
+
+
+def cert_solution(article):
+    # L'API du CERT-FR restitue séparément les solutions et les produits concernés.
+    url = article["url"]
+    if not re.fullmatch(r"https://(?:www\.)?cert\.cyber\.gouv\.fr/avis/CERTFR-\d{4}-AVI-\d+/", url):
+        return ""
+    data = json.loads(fetch_url(url + "json/", timeout=5))
+    if not isinstance(data, dict) or not isinstance(data.get("content"), str):
+        return ""
+    solution = re.search(r"^## Solutions?\s*\n(.*?)(?:\n## |\Z)", data["content"], re.M | re.S | re.I)
+    if not solution or not re.search(r"obtention des correctifs", solution[1], re.I):
+        return ""
+    versions = []
+    systems = data.get("affected_systems")
+    for system in systems if isinstance(systems, list) else []:
+        description = system.get("description", "") if isinstance(system, dict) else ""
+        if not isinstance(description, str):
+            return ""
+        version = re.fullmatch(r"[\w .()+/-]+ versions? antérieures? à ([\w.()-]+)(?: pour [\w .-]+)?", description)
+        if not version:
+            versions = []
+            break
+        versions.append(version[1].rstrip("."))
+    if versions and len(set(versions)) == 1:
+        return f"Le CERT-FR vise les versions antérieures à {versions[0]} et renvoie au bulletin de l’éditeur pour le correctif."
+    return "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés."
+
+
+def collect(previous, now, fetch_feed=fetch, get_cert_solution=cert_solution):
     def read(source):
         try:
-            return parse_feed(source, fetch_feed(source), now), "ok"
+            try:
+                items = parse_feed(source, fetch_feed(source), now)
+            except (OSError, HTTPException, ET.ParseError):
+                # Certains éditeurs interrompent occasionnellement la réponse au milieu du XML.
+                items = parse_feed(source, fetch_feed(source), now)
+            if source.id == "cert-fr":
+                newest = sorted(items, key=lambda a: (a["publishedAt"], a["url"]), reverse=True)
+                for article in newest[:LIMIT_PER_SOURCE]:
+                    if article["responseKind"] == "source":
+                        continue
+                    try:
+                        solution = get_cert_solution(article)
+                    except (OSError, HTTPException, ValueError, TypeError) as error:
+                        print(f"Complément CERT-FR indisponible : {error}", file=sys.stderr)
+                        continue
+                    if solution:
+                        article.update(response=solution, responseKind="source")
+            return items, "ok"
         except (OSError, HTTPException, ET.ParseError, ValueError) as error:
             print(f"{source.name} indisponible : {error}", file=sys.stderr)
             return [], "unavailable"
@@ -257,11 +358,15 @@ def collect(previous, now, fetch_feed=fetch):
             sources.append({"id": source.id, "name": source.name, "url": source.url,
                             "feedUrl": urljoin(source.url, source.feed),
                             "checkedAt": iso(now), "status": status})
-            previous_items = [a for a in previous.get("articles", []) if a["sourceId"] == source.id]
+            previous_items = [enrich(a) for a in previous.get("articles", []) if a["sourceId"] == source.id]
             if status == "ok":
-                previous_items = [a for a in previous_items if a["publishedAt"] >= iso(now - MAX_AGE)
-                                  and a["summary"].endswith(".") and not a["summary"].endswith("...")]
+                previous_items = [a for a in previous_items if a["publishedAt"] >= iso(now - MAX_AGE)]
             by_url = {a["url"]: a for a in previous_items + new}
+            for old in previous_items:
+                current = by_url[old["url"]]
+                if (old["responseKind"] == "source" and current["responseKind"] == "sisr"
+                        and old.get("feedFingerprint") == current.get("feedFingerprint")):
+                    current.update(response=old["response"], responseKind="source")
             ordered = sorted(by_url.values(), key=lambda a: (a["publishedAt"], a["url"]), reverse=True)
             articles.extend(ordered[:LIMIT_PER_SOURCE])
             print(f"{source.name} : {len(new)} publications pertinentes, collecte {status}")
