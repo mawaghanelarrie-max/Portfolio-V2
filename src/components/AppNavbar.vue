@@ -25,11 +25,13 @@ function closeOnEscape() {
         ☰
       </button>
 
-      <nav id="navigation" aria-label="Navigation principale" :class="{ open }">
+      <nav id="navigation" class="nav-links" aria-label="Navigation principale" :class="{ open }">
         <RouterLink to="/" @click="open = false">Accueil</RouterLink>
         <RouterLink to="/profil" @click="open = false">Profil</RouterLink>
         <RouterLink to="/competences" @click="open = false">Compétences</RouterLink>
-        <RouterLink to="/projets" @click="open = false">Projets</RouterLink>
+        <RouterLink to="/projets" :class="{ 'is-section-active': route.path.startsWith('/projets/') }"
+          v-bind="route.path.startsWith('/projets/') ? { 'aria-current': 'location' } : {}"
+          @click="open = false">Projets</RouterLink>
         <RouterLink to="/veille" @click="open = false">Veille</RouterLink>
         <RouterLink to="/contact" @click="open = false">Contact</RouterLink>
       </nav>

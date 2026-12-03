@@ -59,101 +59,19 @@ import { certifications } from '../data/certifications'
 </template>
 
 <style scoped>
-.certifications-section {
-  padding: 82px 0;
-}
-
 .certifications-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 1.15rem;
 }
-
-.certification-card {
-  background: linear-gradient(
-    180deg,
-    rgba(19, 35, 58, 0.95),
-    rgba(15, 27, 45, 0.95)
-  );
-
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  border-radius: 22px;
-  padding: 28px;
-
-  display: flex;
-  flex-direction: column;
-
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease;
-}
-
-.certification-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(96, 165, 250, 0.5);
-}
-
-.logo-wrapper {
-  height: 90px;
-
-  display: flex;
-  align-items: center;
-
-  margin-bottom: 22px;
-}
-
-.certification-logo {
-  max-width: 160px;
-  max-height: 75px;
-  object-fit: contain;
-}
-
-.certification-card h3 {
-  font-size: 1.25rem;
-  line-height: 1.4;
-  margin-bottom: 12px;
-}
-
-.issuer {
-  color: #94a3b8;
-  margin-bottom: 8px;
-}
-
-.date {
-  color: #60a5fa;
-  font-weight: 700;
-  margin-bottom: 24px;
-}
-
-.certification-button {
-  margin-top: auto;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  width: fit-content;
-
-  padding: 10px 16px;
-
-  border-radius: 10px;
-
-  background: #3b82f6;
-  color: white;
-
-  font-weight: 700;
-  text-decoration: none;
-
-  transition: background 0.2s ease;
-}
-
-.certification-button:hover {
-  background: #2563eb;
-}
-
-@media (max-width: 900px) {
-  .certifications-grid {
-    grid-template-columns: 1fr;
-  }
+.certification-card { display: flex; flex-direction: column; align-items: flex-start; }
+.logo-wrapper { height: 4.7rem; display: flex; align-items: center; margin-bottom: 1.2rem; }
+.certification-logo { max-width: 9rem; max-height: 4.7rem; object-fit: contain; border-radius: .35rem; }
+.certification-card h3 { margin-bottom: .65rem; font-size: 1.5rem; }
+.issuer { color: var(--muted); margin: 0 0 .25rem; }
+.date { margin: 0 0 1.25rem; color: var(--blue); font-size: .94rem; }
+.certification-button { margin-top: auto; }
+@media (max-width: 760px) {
+  .certifications-grid { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

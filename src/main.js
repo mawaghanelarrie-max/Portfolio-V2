@@ -18,7 +18,11 @@ const router = createRouter({
   routes,
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition
-    if (to.hash && document.getElementById(to.hash.slice(1))) return { el: to.hash, top: 90 }
+    const target = to.hash && document.getElementById(to.hash.slice(1))
+    if (target) {
+      const top = parseFloat(getComputedStyle(target).scrollMarginTop) || 90
+      return { el: target, top }
+    }
     return { top: 0 }
   },
 })
