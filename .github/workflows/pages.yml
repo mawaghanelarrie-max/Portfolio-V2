@@ -15,18 +15,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: read
-      pages: write
-      id-token: write
+      pages: read
     outputs:
       source_commit: ${{ steps.checkout.outputs.commit }}
       articles_changed: ${{ steps.collect.outputs.articles_changed }}
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     runs-on: ubuntu-latest
 
@@ -83,13 +79,37 @@ jobs:
         with:
           path: ./dist
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Attendre que le paquet du site soit visible par GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for delay in 1 2 4 8 12 16 24; do
+            ready=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" \
+              --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length') || ready=0
+            if [ "$ready" -gt 0 ]; then exit 0; fi
+            sleep "$delay"
+          done
+          echo "Le paquet github-pages est introuvable pour cette exécution." >&2
+          exit 1
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
 
   archive:
-    needs: deploy
-    if: needs.deploy.outputs.articles_changed == 'true'
+    needs: [build, deploy]
+    if: needs.build.outputs.articles_changed == 'true'
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -97,7 +117,7 @@ jobs:
       - name: Ouvrir la révision publiée
         uses: actions/checkout@v7
         with:
-          ref: ${{ needs.deploy.outputs.source_commit }}
+          ref: ${{ needs.build.outputs.source_commit }}
 
       - name: Relire l’édition déployée
         uses: actions/download-artifact@v8
