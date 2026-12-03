@@ -1,0 +1,287 @@
+{
+  "updatedAt": "2026-12-03T21:39:11Z",
+  "sources": [
+    {
+      "id": "cisco",
+      "name": "Cisco France",
+      "url": "https://gblogs.cisco.com/fr/",
+      "feedUrl": "https://gblogs.cisco.com/fr/feed/",
+      "checkedAt": "2026-12-03T21:39:11Z",
+      "status": "ok"
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "url": "https://blog.cloudflare.com/fr-fr/",
+      "feedUrl": "https://blog.cloudflare.com/fr-fr/rss/",
+      "checkedAt": "2026-12-03T21:39:11Z",
+      "status": "ok"
+    },
+    {
+      "id": "ovhcloud",
+      "name": "OVHcloud",
+      "url": "https://blog.ovhcloud.com/fr/",
+      "feedUrl": "https://blog.ovhcloud.com/fr/feed.xml",
+      "checkedAt": "2026-12-03T21:39:11Z",
+      "status": "ok"
+    },
+    {
+      "id": "cert-fr",
+      "name": "CERT-FR",
+      "url": "https://cert.cyber.gouv.fr/",
+      "feedUrl": "https://cert.cyber.gouv.fr/avis/feed/",
+      "checkedAt": "2026-12-03T21:39:11Z",
+      "status": "ok"
+    },
+    {
+      "id": "arcep",
+      "name": "Arcep",
+      "url": "https://www.arcep.fr/",
+      "feedUrl": "https://www.arcep.fr/actualites/suivre-actualite-regulation-arcep/communiques-de-presse/rss.xml",
+      "checkedAt": "2026-12-03T21:39:11Z",
+      "status": "ok"
+    }
+  ],
+  "articles": [
+    {
+      "id": "018088710e405b6cf3c0",
+      "sourceId": "ovhcloud",
+      "title": "Choisir une région cloud : quatre critères pour bien démarrer",
+      "summary": "Pour choisir une région cloud et éviter une migration une fois en production, l’éditeur retient 4 critères : latence, services, résilience, coûts.",
+      "url": "https://blog.ovhcloud.com/fr/posts/choosing-cloud-region/",
+      "publishedAt": "2026-12-03T02:30:00Z",
+      "category": "Cloud et virtualisation",
+      "relevance": "Quelles ressources faut-il dimensionner, sauvegarder et restaurer pour maintenir le service ?"
+    },
+    {
+      "id": "146eff172e039563c6ac",
+      "sourceId": "cert-fr",
+      "title": "Vulnérabilité dans les produits HPE Aruba Networking (03 décembre 2026)",
+      "summary": "Selon l’avis, les conséquences possibles incluent une exécution de code arbitraire à distance.",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1666/",
+      "publishedAt": "2026-12-03T00:00:00Z",
+      "category": "Sécurité des infrastructures",
+      "relevance": "Quels équipements sont concernés et où vérifier les versions, les règles d’accès et les correctifs ?"
+    },
+    {
+      "id": "184614fd385536940a8e",
+      "sourceId": "cert-fr",
+      "title": "Vulnérabilité dans FreeBSD (03 décembre 2026)",
+      "summary": "Selon l’avis, les conséquences possibles incluent une élévation de privilèges.",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1665/",
+      "publishedAt": "2026-12-03T00:00:00Z",
+      "category": "Sécurité des infrastructures",
+      "relevance": "Quels équipements sont concernés et où vérifier les versions, les règles d’accès et les correctifs ?"
+    },
+    {
+      "id": "7907376ced1e27ad30e8",
+      "sourceId": "cert-fr",
+      "title": "Multiples vulnérabilités dans les produits Shibboleth (03 décembre 2026)",
+      "summary": "Selon l’avis, les conséquences possibles incluent une exécution de code arbitraire, une atteinte à la confidentialité des données et un contournement de la politique de sécurité.",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1664/",
+      "publishedAt": "2026-12-03T00:00:00Z",
+      "category": "Sécurité des infrastructures",
+      "relevance": "Quels équipements sont concernés et où vérifier les versions, les règles d’accès et les correctifs ?"
+    },
+    {
+      "id": "4c5d54a3d038eb794fb8",
+      "sourceId": "cert-fr",
+      "title": "Vulnérabilité dans Splunk Observability Synthetic Monitoring (03 décembre 2026)",
+      "summary": "Selon l’avis, les conséquences possibles incluent une exécution de code arbitraire à distance.",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1662/",
+      "publishedAt": "2026-12-03T00:00:00Z",
+      "category": "Sécurité des infrastructures",
+      "relevance": "Quels équipements sont concernés et où vérifier les versions, les règles d’accès et les correctifs ?"
+    },
+    {
+      "id": "52fe2e9b623c3975ad65",
+      "sourceId": "cert-fr",
+      "title": "Multiples vulnérabilités dans Synology Secure SignIn Service pour DSM (03 décembre 2026)",
+      "summary": "Selon l’avis, les conséquences possibles incluent un déni de service à distance, une atteinte à la confidentialité des données et une atteinte à l'intégrité des données.",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1660/",
+      "publishedAt": "2026-12-03T00:00:00Z",
+      "category": "Sécurité des infrastructures",
+      "relevance": "Quels équipements sont concernés et où vérifier les versions, les règles d’accès et les correctifs ?"
+    },
+    {
+      "id": "5b632beb663b208e647b",
+      "sourceId": "cisco",
+      "title": "Actualités Cisco Networking – Décembre 2026",
+      "summary": "La gamme Cisco C9350 Smart Switches s’élargit avec cinq modèles et un module d’uplink.",
+      "url": "https://gblogs.cisco.com/fr/?p=38253",
+      "publishedAt": "2026-12-02T08:00:48Z",
+      "category": "Réseaux et télécoms",
+      "relevance": "Quel changement attendre pour la connectivité, le débit ou la redondance d’un site ?"
+    },
+    {
+      "id": "40a3041fd86d1e434519",
+      "sourceId": "arcep",
+      "title": "Extinction des réseaux mobiles 3G",
+      "summary": "Principe de neutralité technologique : les calendriers d’extinction sont à la main des opérateurs, sous réserve du respect de leurs obligations.",
+      "url": "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/extinction-des-reseaux-mobiles-2g-et-3g-271126.html",
+      "publishedAt": "2026-11-27T11:33:33Z",
+      "category": "Réseaux et télécoms",
+      "relevance": "Quel changement attendre pour la connectivité, le débit ou la redondance d’un site ?"
+    },
+    {
+      "id": "d82e7078268c6e3d81ed",
+      "sourceId": "ovhcloud",
+      "title": "Nouveautés VMware Cloud Foundation : stockage, résilience et données (VCF 9.1)",
+      "summary": "L’éditeur présente les évolutions de vSAN ESA de VCF 9.1, dont Auto-RAID par défaut, déduplication globale, capacité effective et VMDK partagés extensibles à chaud.",
+      "url": "https://blog.ovhcloud.com/fr/posts/vmware-cloud-foundation-vsan-storage/",
+      "publishedAt": "2026-11-27T06:00:00Z",
+      "category": "Cloud et virtualisation",
+      "relevance": "Quelles ressources faut-il dimensionner, sauvegarder et restaurer pour maintenir le service ?"
+    },
+    {
+      "id": "5fffd895f94632860417",
+      "sourceId": "cloudflare",
+      "title": "Comment le pare-feu Cloudflare WAF aide à vous protéger contre Java4Shell (CVE-2026-114938)",
+      "summary": "Java4Shell est une vulnérabilité critique liée à la corruption de mémoire dans le décodeur Base64 d’OpenJDK, susceptible de permettre l’exécution de code à distance.",
+      "url": "https://blog.cloudflare.com/fr-fr/java4shell-waf-protection/",
+      "publishedAt": "2026-11-24T02:33:40Z",
+      "category": "Sécurité des infrastructures",
+      "relevance": "Quels équipements sont concernés et où vérifier les versions, les règles d’accès et les correctifs ?"
+    },
+    {
+      "id": "02703940aae1a93181b8",
+      "sourceId": "cloudflare",
+      "title": "Quad9 se retire de France : un signe avant-coureur",
+      "summary": "N’ayant guère d’option viable, Quad9 a choisi de mettre fin à sa présence en France.",
+      "url": "https://blog.cloudflare.com/fr-fr/quad9-withdrawal-from-france/",
+      "publishedAt": "2026-11-24T02:24:15Z",
+      "category": "Réseaux et télécoms",
+      "relevance": "Quel changement attendre pour la connectivité, le débit ou la redondance d’un site ?"
+    },
+    {
+      "id": "7b52c1907e26f124c92a",
+      "sourceId": "ovhcloud",
+      "title": "Héberger un LLM open source : comment choisir la bonne option",
+      "summary": "Pour héberger un LLM open source, le billet compare les options suivantes : API serverless, GPU managé ou Kubernetes.",
+      "url": "https://blog.ovhcloud.com/fr/posts/open-source-llm-hosting-options/",
+      "publishedAt": "2026-11-17T06:00:00Z",
+      "category": "Cloud et virtualisation",
+      "relevance": "Quelles ressources faut-il dimensionner, sauvegarder et restaurer pour maintenir le service ?"
+    },
+    {
+      "id": "b736bce7170c77fef553",
+      "sourceId": "ovhcloud",
+      "title": "Scality RING devient la première solution partenaire certifiée sur OPCP Core",
+      "summary": "Scality RING obtient la certification OPCP Core : un stockage objet compatible S3 dans les centres de données du client.",
+      "url": "https://blog.ovhcloud.com/fr/posts/scality-ring-opcp-core-certification/",
+      "publishedAt": "2026-11-10T06:00:00Z",
+      "category": "Cloud et virtualisation",
+      "relevance": "Quelles ressources faut-il dimensionner, sauvegarder et restaurer pour maintenir le service ?"
+    },
+    {
+      "id": "310b9632f0278e3ee6a8",
+      "sourceId": "cloudflare",
+      "title": "Rapport Cloudflare sur les menaces DDoS au troisième trimestre 2026 : plus d’essaims, moins de géantes",
+      "summary": "Au troisième trimestre 2026, Cloudflare a atténué plus de 8 200 attaques DDoS par heure.",
+      "url": "https://blog.cloudflare.com/fr-fr/ddos-threat-report-2026-q3/",
+      "publishedAt": "2026-11-03T03:00:02Z",
+      "category": "Sécurité des infrastructures",
+      "relevance": "Quels équipements sont concernés et où vérifier les versions, les règles d’accès et les correctifs ?"
+    },
+    {
+      "id": "c1c2400cc69e318f4ab8",
+      "sourceId": "cisco",
+      "title": "Actualités Cisco Networking – Novembre 2026",
+      "summary": "Les Secure Routers 8100 supportent désormais Cisco SD-WAN en plus du mode autonome (jusqu’à 1,5 Gbps IPsec à partir d’IOS XE 26.2.1).",
+      "url": "https://gblogs.cisco.com/fr/?p=38240",
+      "publishedAt": "2026-11-02T07:30:55Z",
+      "category": "Réseaux et télécoms",
+      "relevance": "Quel changement attendre pour la connectivité, le débit ou la redondance d’un site ?"
+    },
+    {
+      "id": "7325452ca18e58023077",
+      "sourceId": "cloudflare",
+      "title": "La détection complète des transactions est maintenant disponible pour le pare-feu Cloudflare WAF",
+      "summary": "Le pare-feu d’applications web de Cloudflare est maintenant capable d’établir une corrélation entre une requête HTTP et la réponse correspondante.",
+      "url": "https://blog.cloudflare.com/fr-fr/full-transaction-waf/",
+      "publishedAt": "2026-10-26T11:47:49Z",
+      "category": "Sécurité des infrastructures",
+      "relevance": "Quels équipements sont concernés et où vérifier les versions, les règles d’accès et les correctifs ?"
+    },
+    {
+      "id": "d33330b9387ae8383ac8",
+      "sourceId": "arcep",
+      "title": "Fibre optique",
+      "summary": "Pérennité économique des réseaux en fibre optique d’initiative publique : l’Arcep publie un modèle de coûts et un projet de lignes directrices tarifaires.",
+      "url": "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/fibre-optique-151026.html",
+      "publishedAt": "2026-10-15T14:13:11Z",
+      "category": "Réseaux et télécoms",
+      "relevance": "Quel changement attendre pour la connectivité, le débit ou la redondance d’un site ?"
+    },
+    {
+      "id": "bf7728ecc79c0cb1c405",
+      "sourceId": "cloudflare",
+      "title": "8 mises à jour majeures de Cloudflare Observability",
+      "summary": "La nouvelle page d’accueil du service d’affichage des journaux réunit la plateforme Workers Observability et le service Log Explorer.",
+      "url": "https://blog.cloudflare.com/fr-fr/one-observability-platform/",
+      "publishedAt": "2026-10-13T06:59:51Z",
+      "category": "Supervision et observabilité",
+      "relevance": "Quelles mesures ou alertes permettraient de vérifier la disponibilité du service ?"
+    },
+    {
+      "id": "db0aa3484cd8774ac520",
+      "sourceId": "cisco",
+      "title": "Actualités Cisco Networking – Octobre 2026",
+      "summary": "Routing : plusieurs options sont désormais désactivées par défaut pour durcir la sécurité (programme Cisco Resilient Infrastructure).",
+      "url": "https://gblogs.cisco.com/fr/?p=38208",
+      "publishedAt": "2026-10-05T05:00:43Z",
+      "category": "Réseaux et télécoms",
+      "relevance": "Quel changement attendre pour la connectivité, le débit ou la redondance d’un site ?"
+    },
+    {
+      "id": "73eb8ece4b670dccaade",
+      "sourceId": "arcep",
+      "title": "Extinction des réseaux mobiles 2G et 3G",
+      "summary": "1,7 million de terminaux 2G étaient encore actifs fin juin 2026.",
+      "url": "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/extinction-des-reseaux-mobiles-2g-et-3g-240926.html",
+      "publishedAt": "2026-09-24T09:40:20Z",
+      "category": "Réseaux et télécoms",
+      "relevance": "Quel changement attendre pour la connectivité, le débit ou la redondance d’un site ?"
+    },
+    {
+      "id": "18505bba82a40ba17098",
+      "sourceId": "cisco",
+      "title": "La fin des requêtes API vers le dashboard Meraki",
+      "summary": "Les Push APIs Meraki permettent de s’abonner à des topics et de recevoir les mises à jour en temps réel via webhook.",
+      "url": "https://gblogs.cisco.com/fr/?p=37876",
+      "publishedAt": "2026-09-10T21:05:12Z",
+      "category": "Automatisation réseau",
+      "relevance": "Comment tester un changement de configuration et prévoir un retour arrière avant son déploiement ?"
+    },
+    {
+      "id": "5f9ae6df644a2587be85",
+      "sourceId": "arcep",
+      "title": "Marché du haut et du très haut débit fixe",
+      "summary": "Plus de 95 % des locaux sont raccordables à la fibre optique, qui représente 85 % des abonnements internet.",
+      "url": "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/marche-du-haut-et-du-tres-haut-debit-fixe-100926.html",
+      "publishedAt": "2026-09-10T15:15:28Z",
+      "category": "Réseaux et télécoms",
+      "relevance": "Quel changement attendre pour la connectivité, le débit ou la redondance d’un site ?"
+    },
+    {
+      "id": "2fac25ef7be9507a867e",
+      "sourceId": "cisco",
+      "title": "Avez-vous bien programmé le “réveil” du Wi-Fi pour la rentrée ?",
+      "summary": "Dans les classes des écoles primaires, les accès sans fil doivent être désactivés lorsqu’ils ne sont pas utilisés pour les activités numériques pédagogiques.",
+      "url": "https://gblogs.cisco.com/fr/?p=38146",
+      "publishedAt": "2026-09-04T02:00:41Z",
+      "category": "Réseaux et télécoms",
+      "relevance": "Quel changement attendre pour la connectivité, le débit ou la redondance d’un site ?"
+    },
+    {
+      "id": "6b8935a12b1b03f9c75e",
+      "sourceId": "arcep",
+      "title": "Réseaux en fibre optique",
+      "summary": "L’Arcep publie la huitième édition de son observatoire sur la qualité des réseaux en fibre optique.",
+      "url": "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/reseaux-en-fibre-optique-210726.html",
+      "publishedAt": "2026-07-21T13:01:48Z",
+      "category": "Réseaux et télécoms",
+      "relevance": "Quel changement attendre pour la connectivité, le débit ou la redondance d’un site ?"
+    }
+  ]
+}

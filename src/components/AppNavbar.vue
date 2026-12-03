@@ -1,26 +1,38 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
 const open = ref(false)
+const toggle = ref(null)
+const links = [
+  ['/', 'Accueil'], ['/profil', 'Profil'], ['/competences', 'Compétences'],
+  ['/projets', 'Projets E5'], ['/veille', 'Veille'], ['/contact', 'Contact'],
+]
+watch(() => route.fullPath, () => { open.value = false })
+
+function closeMenu(event) {
+  if (open.value) {
+    open.value = false
+    if (event.key === 'Escape') toggle.value?.focus()
+  }
+}
 </script>
 
 <template>
-  <header class="navbar">
+  <header class="navbar" @keydown.esc="closeMenu" @focusout="!$event.currentTarget.contains($event.relatedTarget) && closeMenu($event)">
     <div class="container nav-inner">
-      <RouterLink class="brand" to="/" @click="open = false">
-        EA<span>.</span>
+      <RouterLink class="brand" to="/" aria-label="Elarrie Mawaghan, accueil" @click="open = false">
+        <span class="brand-mark" aria-hidden="true">›_</span>
+        <span>Elarrie<span class="brand-last">.Mawaghan</span></span>
       </RouterLink>
-
-      <button class="menu-button" @click="open = !open" aria-label="Ouvrir le menu">
-        ☰
+      <button ref="toggle" type="button" class="menu-button" aria-controls="navigation" :aria-expanded="open" @click="open = !open">
+        <span class="menu-bars" aria-hidden="true"></span>{{ open ? 'Fermer' : 'Menu' }}
       </button>
-
-      <nav :class="{ open }">
-        <RouterLink to="/" @click="open = false">Accueil</RouterLink>
-        <RouterLink to="/profil" @click="open = false">Profil</RouterLink>
-        <RouterLink to="/competences" @click="open = false">Compétences</RouterLink>
-        <RouterLink to="/projets" @click="open = false">Projets</RouterLink>
-        <RouterLink to="/veille" @click="open = false">Veille</RouterLink>
-        <RouterLink to="/contact" @click="open = false">Contact</RouterLink>
+      <nav id="navigation" class="nav-links" aria-label="Navigation principale" :class="{ open }">
+        <RouterLink v-for="[path, label] in links" :key="path" :to="path"
+          :class="{ contact: path === '/contact', sectionActive: path === '/projets' && route.path.startsWith('/projets/') }"
+          @click="open = false">{{ label }}</RouterLink>
       </nav>
     </div>
   </header>

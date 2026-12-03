@@ -4,19 +4,26 @@ on:
   push:
     branches:
       - main
+  schedule:
+    - cron: '23 5 * * *'
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    outputs:
+      source_commit: ${{ steps.checkout.outputs.commit }}
+      articles_changed: ${{ steps.collect.outputs.articles_changed }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -25,22 +32,51 @@ jobs:
 
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Vérifier la conservation des articles
+        run: python3 -B -m unittest discover -s scripts
+
+      - name: Actualiser les sources de veille
+        id: collect
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          snapshot="$RUNNER_TEMP/actualites.json"
+          status=$(curl --silent --show-error --location --retry 3 --max-time 25 \
+            --output "$snapshot" --write-out '%{http_code}' \
+            "${PAGES_URL%/}/actualites.json?collecte=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}")
+          case "$status" in
+            200) python3 scripts/collect_veille.py --previous "$snapshot" ;;
+            404) python3 scripts/collect_veille.py ;;
+            *) echo "Impossible de relire la veille publiée (HTTP $status)." >&2; exit 1 ;;
+          esac
+          git show HEAD:src/data/actualites.json > "$RUNNER_TEMP/edition-git.json"
+          changed=$(jq --slurp 'map(.articles | sort_by(.id)) | .[0] != .[1]' \
+            "$RUNNER_TEMP/edition-git.json" src/data/actualites.json)
+          echo "articles_changed=$changed" >> "$GITHUB_OUTPUT"
 
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
       - name: Build
-        run: npm run build
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v6
+        run: |
+          npm run build
+          cp src/data/actualites.json dist/actualites.json
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
@@ -50,3 +86,32 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  archive:
+    needs: deploy
+    if: needs.deploy.outputs.articles_changed == 'true'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ouvrir la révision publiée
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.deploy.outputs.source_commit }}
+
+      - name: Relire l’édition déployée
+        uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/portfolio-pages
+
+      - name: Archiver les articles sur main
+        run: |
+          tar -xOf "$RUNNER_TEMP/portfolio-pages/artifact.tar" ./actualites.json > src/data/actualites.json
+          git add -- src/data/actualites.json
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Actualiser les articles de la veille SISR'
+          if ! git push origin HEAD:refs/heads/main; then
+            echo "::warning::Édition publiée. Git a refusé son archivage sur main ; la prochaine collecte réessaiera."
+          fi

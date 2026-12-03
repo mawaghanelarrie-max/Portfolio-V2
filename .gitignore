@@ -41,6 +41,9 @@ build/Release
 node_modules/
 jspm_packages/
 
+# Compiled Python modules from the RSS collector and its tests
+__pycache__/
+
 # Snowpack dependency directory (https://snowpack.dev/)
 web_modules/
 

@@ -1,162 +1,101 @@
 <script setup>
-const projects = [
-  {
-    title: "Infrastructure réseau Cisco",
-    category: "Réseaux & Systèmes",
-    description:
-      "Conception et configuration d’une infrastructure réseau segmentée avec équipements Cisco, services Linux et Windows Server.",
-    technologies: [
-      "Cisco",
-      "VLAN",
-      "802.1Q",
-      "Router-on-a-Stick",
-      "DHCP",
-      "NAT",
-      "Linux",
-      "Windows Server",
-      "ADDS",
-      "DNS"
-],
-
-points: [
-  "Segmentation du réseau avec les VLAN 2 et 3",
-  "Configuration du trunk 802.1Q",
-  "Routage inter-VLAN avec Router-on-a-Stick",
-  "Configuration du DHCP et du NAT/PAT",
-  "Déploiement des services FTP et Samba sous Linux",
-  "Installation d’Active Directory et du DNS sous Windows Server"
-],
-
-route: "/projets/infrastructure-reseau"
-},
-
-{
-  title: "Infrastructure virtualisée sous Proxmox",
-  category: "Virtualisation & Systèmes",
-
-  description:
-    "Déploiement d’une infrastructure réseau et systèmes entièrement virtualisée sous Proxmox avec OPNsense, services Linux et Windows Server.",
-
-  technologies: [
-    "Proxmox",
-    "OPNsense",
-    "Debian",
-    "Samba",
-    "FTP",
-    "GLPI",
-    "Windows Server",
-    "RDS",
-    "WSL2"
-  ],
-
-  points: [
-    "Déploiement de plusieurs machines virtuelles sous Proxmox",
-    "Configuration d’OPNsense comme pare-feu et routeur",
-    "Mise en place d’un serveur de fichiers Samba",
-    "Installation d’un serveur FTP avec vsftpd",
-    "Déploiement de GLPI avec Apache, MariaDB et PHP",
-    "Configuration de Windows Server avec RDS et WSL2"
-  ],
-
-  route: "/projets/infrastructure-proxmox"
-},
-
-{
-  title: "Serveur NAS virtualisé en RAID 0",
-  category: "Stockage & Virtualisation",
-
-  description:
-    "Mise en place d’un serveur NAS virtualisé sous VMware Workstation avec stockage RAID 0 et partage réseau SMB.",
-
-  technologies: [
-    "VMware Workstation",
-    "NAS",
-    "DSM 7.1",
-    "RAID 0",
-    "SMB",
-    "Stockage réseau"
-  ],
-
-  points: [
-    "Création d’une machine virtuelle dédiée au NAS",
-    "Ajout de deux disques virtuels",
-    "Installation et initialisation de DSM 7.1",
-    "Création d’un groupe de stockage en RAID 0",
-    "Mise en place d’un partage réseau SMB",
-    "Validation de l’accès et du fonctionnement du NAS"
-  ],
-
-  route: "/projets/serveur-nas"
-}
-]
+import { projects } from '../data/projects'
 </script>
 
 <template>
-  <section class="page-hero">
+  <header class="page-hero">
     <div class="container">
-      <p class="eyebrow">Projets</p>
-
-      <h1>Mes réalisations</h1>
-
+      <p class="eyebrow">BTS SIO · Option SISR</p>
+      <h1>Réalisations et dossier E5</h1>
       <p class="lead">
-        Découvrez les projets réalisés durant ma formation en BTS SIO SISR.
+        Du réseau Cisco au stockage partagé, mes réalisations en systèmes et réseaux.
+        Chaque projet réunit une fiche de présentation, le compte rendu complet en PDF et les compétences mobilisées pour l’épreuve E5.
       </p>
     </div>
-  </section>
+  </header>
 
-  <section class="section">
-    <div class="container projects-grid">
-
-      <article
-        v-for="project in projects"
-        :key="project.title"
-        class="project-card"
-      >
-
-        <span class="project-category">
-          {{ project.category }}
-        </span>
-
+  <section class="section case-index" aria-label="Fiches de réalisation">
+    <div class="container case-grid">
+      <article v-for="project in projects" :key="project.slug" class="case-card">
+        <p class="eyebrow">{{ project.category }}</p>
         <h2>{{ project.title }}</h2>
-
-        <p>
-          {{ project.description }}
-        </p>
-
-        <div class="project-technologies">
-          <span
-            v-for="technology in project.technologies"
-            :key="technology"
-          >
-            {{ technology }}
-          </span>
+        <p class="case-summary">{{ project.summary }}</p>
+        <div class="case-actions">
+          <a class="btn primary" :href="project.reportUrl" type="application/pdf">
+            Découvrir le compte rendu PDF<span class="visually-hidden"> — {{ project.title }}</span>
+          </a>
+          <RouterLink class="case-action" :to="'/projets/' + project.slug">
+            Lire la fiche<span class="visually-hidden"> — {{ project.title }}</span>
+          </RouterLink>
         </div>
-        <div class="project-points">
-
-  <div
-    v-for="point in project.points"
-    :key="point"
-    class="project-point"
-  >
-    <span class="check-icon">✓</span>
-    <span>{{ point }}</span>
-  </div>
-
-</div>
-<div class="project-actions">
-
-  <RouterLink
-    :to="project.route"
-    class="project-button"
-  >
-    Voir le projet →
-  </RouterLink>
-
-  <button class="project-pdf-button">
-    ↓ Compte rendu PDF
-  </button>
-</div>
       </article>
     </div>
   </section>
+
+  <section class="section evidence-section" aria-labelledby="titre-synthese">
+    <div class="container evidence-layout">
+      <header>
+        <p class="eyebrow">Épreuve E5</p>
+        <h2 id="titre-synthese">Support et mise à disposition de services informatiques</h2>
+        <p>Cette synthèse relie les six compétences du bloc aux travaux décrits dans le portfolio.</p>
+        <a class="source" href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050764168">Consulter le référentiel officiel</a>
+      </header>
+      <dl class="evidence-list">
+        <div>
+          <dt>Patrimoine informatique</dt>
+          <dd>La <RouterLink to="/projets/infrastructure-reseau">fiche Cisco</RouterLink> décrit les réseaux et les comptes du domaine. La <RouterLink to="/projets/serveur-nas">fiche NAS</RouterLink> détaille les ressources de stockage et leur état.</dd>
+        </div>
+        <div>
+          <dt>Incidents et assistance</dt>
+          <dd>La <RouterLink to="/projets/infrastructure-proxmox">fiche Proxmox</RouterLink> explique comment le raccordement au bon pont réseau a rétabli l’accès de Windows au LAN.</dd>
+        </div>
+        <div>
+          <dt>Présence en ligne d’une organisation</dt>
+          <dd>Une réalisation pour une organisation, avec son besoin de publication, la contribution apportée et le résultat, reste à documenter.</dd>
+        </div>
+        <div>
+          <dt>Travail en mode projet</dt>
+          <dd>Les fiches décrivent les objectifs et les étapes techniques. Un planning daté, les tâches confiées et le bilan des écarts permettraient d’illustrer le suivi de projet.</dd>
+        </div>
+        <div>
+          <dt>Services mis à disposition</dt>
+          <dd>Les comptes rendus <RouterLink to="/projets/infrastructure-reseau">Cisco</RouterLink> et <RouterLink to="/projets/infrastructure-proxmox">Proxmox</RouterLink> décrivent les tests d’accès au domaine, aux fichiers et aux services virtualisés.</dd>
+        </div>
+        <div>
+          <dt>Développement professionnel</dt>
+          <dd>La <RouterLink to="/veille">veille sur les réseaux autonomes</RouterLink> et les <RouterLink to="/#certifications">attestations de formation</RouterLink> retracent l’apprentissage en réseaux et en sécurité.</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="container dossier-note">
+      <h3>Pièces du dossier d’examen</h3>
+      <p>Le tableau de synthèse au modèle de la session doit reprendre les périodes réelles, les productions associées et les compétences mobilisées. Les attestations de stage ou certificats de travail complètent le dossier à remettre selon les consignes de l’académie.</p>
+    </div>
+  </section>
 </template>
+
+<style scoped>
+.case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+.case-card { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.3rem, 3vw, 2rem); background: var(--panel); border: 1px solid var(--line); border-top: 3px solid #91364a; border-radius: .55rem; }
+.case-card h2 { font-size: clamp(1.35rem, 2.5vw, 1.8rem); line-height: 1.16; margin: .25rem 0 .65rem; }
+.case-card .eyebrow { margin: 0 0 .55rem; }
+.case-summary, .evidence-section p, .evidence-list dd { color: var(--muted); line-height: 1.65; }
+.case-action, .evidence-list a, .source { color: var(--blue-2, #a5dbf5); text-decoration: underline; text-underline-offset: .23em; }
+.case-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; margin-top: auto; padding-top: 1rem; }
+.case-action { font-weight: 650; }
+.evidence-section { border-top: 1px solid var(--line); }
+.evidence-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(2.2rem, 6vw, 6rem); }
+.evidence-layout h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); line-height: 1.15; }
+.evidence-list { margin: 0; }
+.evidence-list > div { border-top: 1px solid var(--line); padding-block: 1rem; }
+.evidence-list > div:first-child { padding-top: 0; border-top: 0; }
+.evidence-list dt { font-weight: 720; font-size: 1.06rem; }
+.evidence-list dd { margin: .3rem 0 0; }
+.dossier-note { margin-top: 2rem; padding: 1.4rem; border-left: 3px solid var(--blue-2, #a5dbf5); background: var(--panel); }
+.dossier-note h3, .dossier-note p { margin: 0; }
+.dossier-note p { margin-top: .5rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 760px) {
+  .case-grid, .evidence-layout { grid-template-columns: 1fr; }
+}
+</style>

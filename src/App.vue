@@ -5,8 +5,9 @@ import AppFooter from './components/AppFooter.vue'
 
 <template>
   <div class="site-shell">
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
     <AppNavbar />
-    <main>
+    <main id="contenu" tabindex="-1">
       <RouterView />
     </main>
     <AppFooter />
