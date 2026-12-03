@@ -24,7 +24,6 @@ const router = createRouter({
 })
 
 router.afterEach(async (to, from) => {
-  document.title = `${to.meta.title} · Elarrie Alane Mawaghan | BTS SIO SISR`
   if (from.matched.length && !to.hash && to.path !== from.path) {
     await nextTick()
     document.querySelector('main')?.focus({ preventScroll: true })

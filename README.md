@@ -15,14 +15,14 @@ Puis ouvrir l'URL locale affichée par Vite.
 
 - Accueil
 - Profil
-- Compétences illustrées par les fiches de projets
-- Dossier E5 et fiches de réalisation imprimables
+- Compétences avec barres de progression
+- Projets
 - Veille technologique
 - Contact
 
 ## Remplacer un compte rendu E5
 
-Chaque fiche ouvre son propre fichier du dossier [public/comptes-rendus](public/comptes-rendus). La fiche « TP Infrastructure » utilise la version illustrée du rapport transmis en deux éditions. Pour mettre un document à jour, remplacer sa copie publique anonymisée en gardant le même nom de fichier, puis valider sur `main`. Les boutons de la liste et de la fiche ouvriront la nouvelle édition.
+Chaque fiche ouvre son propre fichier du dossier [public/comptes-rendus](public/comptes-rendus). La fiche « Infrastructure virtualisée sous Proxmox » utilise la version illustrée du rapport transmis en deux éditions. Pour mettre un document à jour, remplacer sa copie publique anonymisée en gardant le même nom de fichier, puis valider sur `main`. Les boutons de la liste et de la fiche ouvriront la nouvelle édition.
 
 | Fiche | Nom du fichier |
 | --- | --- |
@@ -59,10 +59,3 @@ Après publication, tout ajout, retrait ou changement du contenu des articles do
 La planification s'applique à `main` avec GitHub Actions comme source de publication Pages. Le workflow peut aussi être lancé depuis **Actions → Deploy Portfolio V2 → Run workflow**. L’historique Git garde ainsi une trace de l’activité éditoriale réelle. GitHub désactive les planifications des dépôts publics après 60 jours sans activité dans le dépôt. On peut les réactiver depuis le même écran. [Documentation GitHub](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows)
 
 Pour actualiser l’édition locale, exécuter `python scripts/collect_veille.py` (Python 3.9 ou ultérieur), puis `npm run build`. Les sources et les critères de sélection se trouvent dans le script.
-
-<details>
-<summary>Crédits du visuel d’accueil</summary>
-
-[L’illustration de la baie réseau](src/assets/baie-reseau.webp) a été créée avec l’outil intégré ImageGen. Le brief demandait une photographie éditoriale en plan rapproché de commutateurs et de câbles de brassage rouge sombre, avec des témoins bleu clair, une zone d’ombre à gauche et aucun texte ni logo. Les schémas des fiches E5 sont reconstitués à partir des comptes rendus de formation.
-
-</details>

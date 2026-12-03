@@ -1,5 +1,11 @@
 import { projects } from './projects.js'
 
+const originalViews = {
+  'infrastructure-reseau': 'ProjectNetwork',
+  'infrastructure-proxmox': 'ProjectProxmox',
+  'serveur-nas': 'ProjectNas',
+}
+
 export const pages = [
   { path: '/', view: 'Home', title: 'Accueil' },
   { path: '/profil', view: 'About', title: 'Profil' },
@@ -8,6 +14,9 @@ export const pages = [
   { path: '/veille', view: 'Veille', title: 'Veille technologique' },
   { path: '/contact', view: 'Contact', title: 'Contact' },
   ...projects.map(({ slug, title }) => ({
-    path: '/projets/' + slug, view: 'ProjectDetail', title, props: { slug },
+    path: '/projets/' + slug,
+    view: originalViews[slug] || 'ProjectDetail',
+    title,
+    props: originalViews[slug] ? undefined : { slug },
   })),
 ]

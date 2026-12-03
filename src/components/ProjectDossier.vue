@@ -92,7 +92,7 @@ function printReport() {
         </dl>
         <h3>Éléments de preuve et compléments</h3>
         <p>{{ project.evidence }}</p>
-        <RouterLink class="case-link" to="/projets">Consulter la synthèse des réalisations</RouterLink>
+        <RouterLink class="case-link" to="/projets">Retour aux projets</RouterLink>
       </section>
     </article>
   </div>

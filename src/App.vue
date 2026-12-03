@@ -13,3 +13,18 @@ import AppFooter from './components/AppFooter.vue'
     <AppFooter />
   </div>
 </template>
+
+<style scoped>
+.skip-link {
+  position: fixed;
+  top: .7rem;
+  left: 1rem;
+  z-index: 99;
+  transform: translateY(-180%);
+  padding: .6rem 1rem;
+  color: var(--bg);
+  background: var(--text);
+}
+.skip-link:focus { transform: none; }
+main:focus { outline: none; }
+</style>
