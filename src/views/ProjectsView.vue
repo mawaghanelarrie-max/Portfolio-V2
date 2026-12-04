@@ -19,7 +19,7 @@ import { projects, reportHref } from '../data/projects'
     <div class="container projects-grid">
 
       <article
-        v-for="project in projects"
+        v-for="(project, index) in projects"
         :key="project.title"
         class="project-card"
       >
@@ -28,7 +28,7 @@ import { projects, reportHref } from '../data/projects'
           {{ project.category }}
         </span>
 
-        <h2>{{ project.title }}</h2>
+        <h2>Fiche E5 n° {{ index + 1 }} — {{ project.title }}</h2>
 
         <p>
           {{ project.summary }}
