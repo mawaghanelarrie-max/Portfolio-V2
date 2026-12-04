@@ -17,7 +17,7 @@
     "source": "ETSI",
     "type": "Spécification",
     "title": "ETSI ZSM 023 : vers une assurance réseau prédictive",
-    "url": "https://portal.etsi.org/webapp/WorkProgram/Frame_WorkItemList.asp?SearchPage=&includeNonActiveTB=&includeSubProjectCode=&optDisplay=&qCLUSTER_BOOLEAN=&qETSI_ALL=&qFREQUENCIES_BOOLEAN=&qINCLUDE_MOVED_ON=&qKEYWORD_BOOLEAN=&qREPORT_TYPE=SUMMARY&qSORT=HIGHVERSION&qSTART_CURRENT_STATUS_CODE=0%3BM40&qSTOPPING_OUTDATED=&qSTOP_FLG=",
+    "url": "https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?WKI_ID=78184",
     "summary": "L’ETSI a publié une spécification consacrée à un agent d’assurance réseau prédictive et interdomaines. Le sujet est d’anticiper les dégradations de service en reliant des informations provenant de plusieurs parties du réseau.",
     "impact": "Une équipe peut rapprocher les symptômes observés sur l’accès, le transport et les services avant de décider s’il faut agir.",
     "limit": "La publication d’une spécification ne donne aucune mesure de précision pour un réseau particulier. La qualité et la disponibilité de la télémétrie doivent être vérifiées.",

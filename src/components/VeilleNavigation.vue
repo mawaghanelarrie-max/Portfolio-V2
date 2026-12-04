@@ -5,7 +5,10 @@ import { useRoute } from 'vue-router'
 const route = useRoute()
 const sections = [
   { id: 'demarche', label: 'Démarche' },
+  { id: 'axes-de-veille', label: 'Axes' },
+  { id: 'methode', label: 'Méthode' },
   { id: 'selection', label: 'Fiches' },
+  { id: 'bilan', label: 'Bilan' },
   { id: 'liens-e5', label: 'Projets E5' },
   { id: 'fil-automatique', label: 'Fil RSS' },
 ]
@@ -102,12 +105,21 @@ onUnmounted(() => {
 .veille-tabs a:hover { color: var(--blue); background: var(--panel-2); }
 .veille-tabs a[aria-current] { color: white; background: var(--red); }
 .veille-tabs a:focus-visible { outline-offset: -2px; }
-:global(:is(#demarche, #selection, #liens-e5, #fil-automatique)) {
-  scroll-margin-top: calc(var(--header-offset, 4.75rem) + 3.9rem);
+:global(main:has(.veille-navigation)) { --veille-tabs-space: 3.9rem; }
+:global(:is(#demarche, #axes-de-veille, #methode, #selection, #bilan, #liens-e5, #fil-automatique)) {
+  scroll-margin-top: calc(var(--header-offset, 4.75rem) + var(--veille-tabs-space));
 }
-@media (max-width: 440px) {
-  .veille-tabs { gap: 0; }
-  .veille-tabs a { font-size: .9rem; padding-inline: .62rem; }
+@media (max-width: 740px) {
+  :global(main:has(.veille-navigation)) { --veille-tabs-space: 6rem; }
+  .veille-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: min(100%, 24rem);
+    gap: .1rem;
+    border-radius: 1.1rem;
+  }
+  .veille-tabs a { min-height: 2.15rem; font-size: .9rem; padding-inline: .1rem; }
+  .veille-tabs a:last-child { grid-column: span 2; }
 }
 @media (prefers-reduced-motion: reduce) {
   .veille-tabs a { transition: none; }
