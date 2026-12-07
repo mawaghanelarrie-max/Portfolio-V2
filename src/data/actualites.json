@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-04T17:09:38Z",
+  "updatedAt": "2026-12-07T17:17:53Z",
   "sources": [
     {
       "id": "cisco",
       "name": "Cisco France",
       "url": "https://gblogs.cisco.com/fr/",
       "feedUrl": "https://gblogs.cisco.com/fr/feed/",
-      "checkedAt": "2026-12-04T17:09:38Z",
+      "checkedAt": "2026-12-07T17:17:53Z",
       "status": "ok"
     },
     {
@@ -14,7 +14,7 @@
       "name": "Cloudflare",
       "url": "https://blog.cloudflare.com/fr-fr/",
       "feedUrl": "https://blog.cloudflare.com/fr-fr/rss/",
-      "checkedAt": "2026-12-04T17:09:38Z",
+      "checkedAt": "2026-12-07T17:17:53Z",
       "status": "ok"
     },
     {
@@ -22,7 +22,7 @@
       "name": "OVHcloud",
       "url": "https://blog.ovhcloud.com/fr/",
       "feedUrl": "https://blog.ovhcloud.com/fr/feed.xml",
-      "checkedAt": "2026-12-04T17:09:38Z",
+      "checkedAt": "2026-12-07T17:17:53Z",
       "status": "ok"
     },
     {
@@ -30,7 +30,7 @@
       "name": "CERT-FR",
       "url": "https://cert.cyber.gouv.fr/",
       "feedUrl": "https://cert.cyber.gouv.fr/avis/feed/",
-      "checkedAt": "2026-12-04T17:09:38Z",
+      "checkedAt": "2026-12-07T17:17:53Z",
       "status": "ok"
     },
     {
@@ -38,11 +38,23 @@
       "name": "Arcep",
       "url": "https://www.arcep.fr/",
       "feedUrl": "https://www.arcep.fr/actualites/suivre-actualite-regulation-arcep/communiques-de-presse/rss.xml",
-      "checkedAt": "2026-12-04T17:09:38Z",
+      "checkedAt": "2026-12-07T17:17:53Z",
       "status": "ok"
     }
   ],
   "articles": [
+    {
+      "id": "d901e7dd0d8374dd6737",
+      "sourceId": "cert-fr",
+      "title": "Multiples vulnérabilités dans HPE Aruba Networking Central On-Premises (COP) (07 décembre 2026)",
+      "summary": "Le CERT-FR signale une ou plusieurs failles dans HPE Aruba Networking Central On-Premises (COP). Les risques décrits incluent une exécution de code arbitraire à distance, une élévation de privilèges et un déni de service à distance.",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1681/",
+      "publishedAt": "2026-12-07T00:00:00Z",
+      "category": "Sécurité des infrastructures",
+      "feedFingerprint": "ca01a07c6f2442f51cf4",
+      "response": "Le CERT-FR vise les versions antérieures à 2.5.8.13 et renvoie au bulletin de l’éditeur pour le correctif.",
+      "responseKind": "source"
+    },
     {
       "id": "f0cdb74e2da78f7982ac",
       "sourceId": "cert-fr",
@@ -88,18 +100,6 @@
       "publishedAt": "2026-12-04T00:00:00Z",
       "category": "Sécurité des infrastructures",
       "feedFingerprint": "0e9baeeb73ec26d4681b",
-      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
-      "responseKind": "source"
-    },
-    {
-      "id": "ea34b8bd86f08bb496b8",
-      "sourceId": "cert-fr",
-      "title": "Multiples vulnérabilités dans Synology DSM (04 décembre 2026)",
-      "summary": "Le CERT-FR signale une ou plusieurs failles dans Synology DSM. Les risques décrits incluent un déni de service à distance, une atteinte à la confidentialité des données et une atteinte à l'intégrité des données.",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1673/",
-      "publishedAt": "2026-12-04T00:00:00Z",
-      "category": "Sécurité des infrastructures",
-      "feedFingerprint": "640124fe30bb9f5c0183",
       "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
       "responseKind": "source"
     },
