@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-12-07",
+    "axis": "Impact sur le métier",
+    "source": "TelecomTV",
+    "type": "Table ronde",
+    "title": "Qui décide quand une IA peut agir sur le réseau ?",
+    "url": "https://www.telecomtv.com/content/the-great-telco-debate/debate-four-can-ai-finally-deliver-the-autonomous-network-56776/",
+    "summary": "Des représentants de Colt, du TM Forum, de NGMN, de Red Hat et de Wind River examinent les conditions pour confier des décisions à une IA sur un réseau composé de matériels de plusieurs fournisseurs. Le débat porte sur la confiance, la supervision humaine et les compétences des équipes.",
+    "impact": "Un administrateur peut distinguer les actions qu’un outil exécute seul de celles qui exigent son accord. Par exemple, il peut automatiser la collecte des journaux tout en gardant la validation d’un changement de routage.",
+    "limit": "La notice de la table ronde ne chiffre ni la fiabilité des décisions ni les gains en exploitation.",
+    "oral": "Je peux laisser un outil collecter les journaux automatiquement et garder la main quand il propose de changer une route."
+  },
+  {
+    "date": "2026-12-04",
+    "axis": "Cloud, 5G & 6G",
+    "source": "NGMN Alliance",
+    "type": "Communiqué d’une association d’opérateurs",
+    "title": "Passage de la 5G à la 6G : quels équipements pourra-t-on conserver ?",
+    "url": "https://www.ngmn.org/highlight/ngmn-outlines-the-business-implications-of-6g-migration-solutions-ahead-of-3gpp-plenary-meeting.html",
+    "summary": "NGMN privilégie le partage des fréquences entre 5G et 6G et une migration par mise à jour logicielle. Réaffecter des fréquences à la 6G pourrait toutefois dégrader le service des abonnés qui utilisent encore la 5G.",
+    "impact": "Avant une migration, l’équipe réseau doit inventorier les équipements compatibles et mesurer la qualité du service existant. Ces mesures permettent de décider si le déploiement peut passer au site suivant.",
+    "limit": "Les équipementiers consultés ne garantissent pas encore qu’une mise à jour logicielle suffira sur le matériel 5G déjà installé.",
+    "oral": "Pour réussir le passage à la 6G, je dois aussi vérifier que les utilisateurs restés en 5G gardent une bonne connexion."
+  },
+  {
     "date": "2026-11-24",
     "axis": "Automatisation de l’administration",
     "source": "Argo CD",
