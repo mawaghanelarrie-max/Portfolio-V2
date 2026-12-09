@@ -12,6 +12,18 @@
     "oral": "Je peux laisser un outil collecter les journaux automatiquement et garder la main quand il propose de changer une route."
   },
   {
+    "date": "2026-12-07",
+    "axis": "Automatisation de l’administration",
+    "source": "Projet Nautobot",
+    "type": "Publication logicielle sur PyPI",
+    "title": "Nautobot 3.3.0 déclenche une tâche sur un changement précis de l’inventaire",
+    "url": "https://pypi.org/project/nautobot/3.3.0/",
+    "summary": "Un webhook ou une tâche peut se déclencher quand un équipement passe du statut « en préparation » au statut « actif ». Enregistrer un objet sans modifier ses valeurs ne déclenche plus ces événements.",
+    "impact": "Un administrateur peut lancer un contrôle de connectivité à la mise en service d’un commutateur, sans le relancer à chaque correction de sa description.",
+    "limit": "Le statut est déclaré dans l’inventaire. Il faut mesurer la connectivité réelle pour savoir si le commutateur répond.",
+    "oral": "Quand je déclare le commutateur actif, Nautobot peut lancer le test. C’est la réponse du commutateur qui confirme sa mise en service."
+  },
+  {
     "date": "2026-12-04",
     "axis": "Cloud, 5G & 6G",
     "source": "NGMN Alliance",
@@ -106,6 +118,18 @@
     "impact": "Une équipe peut attribuer une identité par agent, limiter les droits aux actions nécessaires et rattacher chaque décision automatisée à une trace exploitable.",
     "limit": "L’identité permet de savoir qui agit. Les règles d’accès, la révocation et les journaux doivent aussi être configurés et vérifiés.",
     "oral": "Quand un agent peut agir sur le réseau, je dois pouvoir identifier cet agent, limiter ses droits et retrouver ce qu’il a fait."
+  },
+  {
+    "date": "2026-11-13",
+    "axis": "IA appliquée aux réseaux",
+    "source": "TM Forum",
+    "type": "Preuve de concept",
+    "title": "Connect. Think. Experience. : relier une alerte réseau aux services touchés",
+    "url": "https://inform.tmforum.org/research-and-analysis/proofs-of-concept/connect-think-experience",
+    "summary": "Le projet relie la topologie, l’inventaire et les services dans un graphe commun. Des agents IA proposent une cause probable et montrent les éléments qui étayent le diagnostic. Le centre d’exploitation valide les interventions.",
+    "impact": "Face à plusieurs alarmes, l’administrateur peut examiner leur lien avec un même équipement et identifier les services à vérifier en priorité.",
+    "limit": "Identifier une cause probable en cinq minutes est un objectif du projet. La publication ne donne pas de délai mesuré en production.",
+    "oral": "Si trois services tombent ensemble, je regarde d’abord s’ils passent par le même équipement. L’IA peut me montrer ce lien et je vérifie la cause."
   },
   {
     "date": "2026-11-02",
