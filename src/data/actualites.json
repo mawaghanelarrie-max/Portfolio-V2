@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-07T17:17:53Z",
+  "updatedAt": "2026-12-10T21:02:40Z",
   "sources": [
     {
       "id": "cisco",
       "name": "Cisco France",
       "url": "https://gblogs.cisco.com/fr/",
       "feedUrl": "https://gblogs.cisco.com/fr/feed/",
-      "checkedAt": "2026-12-07T17:17:53Z",
+      "checkedAt": "2026-12-10T21:02:40Z",
       "status": "ok"
     },
     {
@@ -14,7 +14,7 @@
       "name": "Cloudflare",
       "url": "https://blog.cloudflare.com/fr-fr/",
       "feedUrl": "https://blog.cloudflare.com/fr-fr/rss/",
-      "checkedAt": "2026-12-07T17:17:53Z",
+      "checkedAt": "2026-12-10T21:02:40Z",
       "status": "ok"
     },
     {
@@ -22,7 +22,7 @@
       "name": "OVHcloud",
       "url": "https://blog.ovhcloud.com/fr/",
       "feedUrl": "https://blog.ovhcloud.com/fr/feed.xml",
-      "checkedAt": "2026-12-07T17:17:53Z",
+      "checkedAt": "2026-12-10T21:02:40Z",
       "status": "ok"
     },
     {
@@ -30,7 +30,7 @@
       "name": "CERT-FR",
       "url": "https://cert.cyber.gouv.fr/",
       "feedUrl": "https://cert.cyber.gouv.fr/avis/feed/",
-      "checkedAt": "2026-12-07T17:17:53Z",
+      "checkedAt": "2026-12-10T21:02:40Z",
       "status": "ok"
     },
     {
@@ -38,11 +38,71 @@
       "name": "Arcep",
       "url": "https://www.arcep.fr/",
       "feedUrl": "https://www.arcep.fr/actualites/suivre-actualite-regulation-arcep/communiques-de-presse/rss.xml",
-      "checkedAt": "2026-12-07T17:17:53Z",
+      "checkedAt": "2026-12-10T21:02:40Z",
       "status": "ok"
     }
   ],
   "articles": [
+    {
+      "id": "1f026ba6c53416452fa9",
+      "sourceId": "arcep",
+      "title": "Marché du haut et du très haut débit fixe",
+      "summary": "Près de 96 % des locaux sont raccordables à la fibre optique, qui représente 86 % des abonnements internet.",
+      "url": "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/marche-du-haut-et-du-tres-haut-debit-fixe-101226.html",
+      "publishedAt": "2026-12-10T11:55:35Z",
+      "category": "Réseaux et télécoms",
+      "feedFingerprint": "7f475ba2570a2c649e0e",
+      "response": "Vérifier l’état du raccordement du site, mesurer le débit disponible et consigner le résultat dans le dossier réseau.",
+      "responseKind": "sisr"
+    },
+    {
+      "id": "d47ec8546c62bd80a762",
+      "sourceId": "cloudflare",
+      "title": "Le retrait forcé de 1.1.1.1 par Cloudflare en Belgique",
+      "summary": "À compter de cette date, le résolveur 1.1.1.1 cessera de répondre aux requêtes des utilisateurs dont l'adresse IP est géolocalisée en Belgique.",
+      "url": "https://blog.cloudflare.com/fr-fr/1111-withdrawal-from-belgium/",
+      "publishedAt": "2026-12-10T11:25:22Z",
+      "category": "Réseaux et télécoms",
+      "feedFingerprint": "b0810be7eb40a086e286",
+      "response": "Identifier les résolveurs utilisés par les postes et tester la résolution de noms avec le serveur de secours.",
+      "responseKind": "sisr"
+    },
+    {
+      "id": "1e660248c6771dfa6202",
+      "sourceId": "cert-fr",
+      "title": "Vulnérabilité dans Cisco Secure Email Gateway (10 décembre 2026)",
+      "summary": "Le CERT-FR signale une ou plusieurs failles dans Cisco Secure Email Gateway. Les risques décrits incluent une exécution de code arbitraire à distance.",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1719/",
+      "publishedAt": "2026-12-10T00:00:00Z",
+      "category": "Sécurité des infrastructures",
+      "feedFingerprint": "86d7bb79221c549cdb34",
+      "response": "Le CERT-FR vise les versions antérieures à 3.13.3-118 et renvoie au bulletin de l’éditeur pour le correctif.",
+      "responseKind": "source"
+    },
+    {
+      "id": "c58ef5f590f1487b9b9c",
+      "sourceId": "cert-fr",
+      "title": "Multiples vulnérabilités dans les produits Fortinet (10 décembre 2026)",
+      "summary": "Le CERT-FR signale une ou plusieurs failles dans les produits Fortinet. Les risques décrits incluent une exécution de code arbitraire à distance, une élévation de privilèges et un déni de service à distance.",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1718/",
+      "publishedAt": "2026-12-10T00:00:00Z",
+      "category": "Sécurité des infrastructures",
+      "feedFingerprint": "afdfb38002e934778e49",
+      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
+      "responseKind": "source"
+    },
+    {
+      "id": "b86f71847aa425850ffb",
+      "sourceId": "cert-fr",
+      "title": "Multiples vulnérabilités dans les produits Palo Alto Networks (10 décembre 2026)",
+      "summary": "Le CERT-FR signale une ou plusieurs failles dans les produits Palo Alto Networks. Les risques décrits incluent une exécution de code arbitraire à distance, un déni de service à distance et une atteinte à la confidentialité des données.",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1716/",
+      "publishedAt": "2026-12-10T00:00:00Z",
+      "category": "Sécurité des infrastructures",
+      "feedFingerprint": "1a343e949bc384ff2073",
+      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
+      "responseKind": "source"
+    },
     {
       "id": "d901e7dd0d8374dd6737",
       "sourceId": "cert-fr",
@@ -64,42 +124,6 @@
       "publishedAt": "2026-12-04T00:00:00Z",
       "category": "Sécurité des infrastructures",
       "feedFingerprint": "3820bb67a9536b492e15",
-      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
-      "responseKind": "source"
-    },
-    {
-      "id": "464eda0c54288b2d8743",
-      "sourceId": "cert-fr",
-      "title": "Multiples vulnérabilités dans le noyau Linux d'Ubuntu (04 décembre 2026)",
-      "summary": "Le CERT-FR signale une ou plusieurs failles dans le noyau Linux d'Ubuntu. Les risques décrits incluent une exécution de code arbitraire à distance, une élévation de privilèges et une atteinte à la confidentialité des données.",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1678/",
-      "publishedAt": "2026-12-04T00:00:00Z",
-      "category": "Sécurité des infrastructures",
-      "feedFingerprint": "4307577642d6dc610676",
-      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
-      "responseKind": "source"
-    },
-    {
-      "id": "d858646b5b2e90dc386e",
-      "sourceId": "cert-fr",
-      "title": "Multiples vulnérabilités dans le noyau Linux de Red Hat (04 décembre 2026)",
-      "summary": "Le CERT-FR signale une ou plusieurs failles dans le noyau Linux de Red Hat. Les risques décrits incluent une exécution de code arbitraire à distance, une élévation de privilèges et un déni de service à distance.",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1677/",
-      "publishedAt": "2026-12-04T00:00:00Z",
-      "category": "Sécurité des infrastructures",
-      "feedFingerprint": "52434377acc107301a5a",
-      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
-      "responseKind": "source"
-    },
-    {
-      "id": "236be0ffa35b50a017c8",
-      "sourceId": "cert-fr",
-      "title": "Multiples vulnérabilités dans le noyau Linux de SUSE (04 décembre 2026)",
-      "summary": "Le CERT-FR signale une ou plusieurs failles dans le noyau Linux de SUSE. Les risques décrits incluent une élévation de privilèges, une atteinte à la confidentialité des données et une atteinte à l'intégrité des données.",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1676/",
-      "publishedAt": "2026-12-04T00:00:00Z",
-      "category": "Sécurité des infrastructures",
-      "feedFingerprint": "0e9baeeb73ec26d4681b",
       "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
       "responseKind": "source"
     },
@@ -248,18 +272,6 @@
       "responseKind": "sisr"
     },
     {
-      "id": "bf7728ecc79c0cb1c405",
-      "sourceId": "cloudflare",
-      "title": "8 mises à jour majeures de Cloudflare Observability",
-      "summary": "Cloudflare annonce huit évolutions de sa plateforme d’observabilité, dont une vue commune pour les journaux Workers et Log Explorer.",
-      "url": "https://blog.cloudflare.com/fr-fr/one-observability-platform/",
-      "publishedAt": "2026-10-13T06:59:51Z",
-      "category": "Supervision et observabilité",
-      "feedFingerprint": "3fe83b146e83f254922b",
-      "response": "La même interface permet de passer des événements HTTP aux journaux du pare-feu ou des applications pour examiner un incident sur plusieurs services.",
-      "responseKind": "source"
-    },
-    {
       "id": "db0aa3484cd8774ac520",
       "sourceId": "cisco",
       "title": "Actualités Cisco Networking – Octobre 2026",
@@ -318,18 +330,6 @@
       "feedFingerprint": "05796b34c62b37f5b0a8",
       "response": "Sur un contrôleur Catalyst 9800, Cisco présente un profil de calendrier qui définit les plages de disponibilité du réseau sans fil.",
       "responseKind": "source"
-    },
-    {
-      "id": "6b8935a12b1b03f9c75e",
-      "sourceId": "arcep",
-      "title": "Réseaux en fibre optique",
-      "summary": "Dans sa huitième édition, l’observatoire fibre de l’Arcep mesure un taux moyen mensuel de pannes proche de 0,12 % et environ 6 % d’échecs au raccordement.",
-      "url": "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/reseaux-en-fibre-optique-210726.html",
-      "publishedAt": "2026-07-21T13:01:48Z",
-      "category": "Réseaux et télécoms",
-      "feedFingerprint": "67709aaa2e061081b0e1",
-      "response": "Suivre séparément les pannes après mise en service et les raccordements échoués, puis comparer leur évolution par site et par opérateur.",
-      "responseKind": "sisr"
     }
   ]
 }
