@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-10",
+    "axis": "Automatisation de l’administration",
+    "source": "Projet Argo CD",
+    "type": "Note de version",
+    "title": "Argo CD 3.6.6 : vérifier qu’une version GitOps est réellement déployable",
+    "url": "https://github.com/argoproj/argo-cd/releases/tag/v3.6.6",
+    "summary": "Le projet a créé le tag 3.6.5, mais la construction a échoué car une image de base ne prenait pas en charge l’architecture linux/ppc64le. Aucune image ni aucun binaire 3.6.5 n’a été publié. La version 3.6.6 reprend les changements prévus.",
+    "impact": "Avant de modifier la version déclarée dans Git, l’administrateur peut vérifier que le registre propose bien l’image pour l’architecture des nœuds Kubernetes. Cela évite de demander au cluster de télécharger une image absente.",
+    "limit": "La présence d’une image compatible permet son téléchargement. Le bon fonctionnement du service reste à vérifier après le déploiement.",
+    "oral": "Git peut demander une version qui existe sur le papier. Avant de la déployer, je vérifie que mes serveurs peuvent télécharger l’image qui leur correspond."
+  },
+  {
     "date": "2026-12-07",
     "axis": "Impact sur le métier",
     "source": "TelecomTV",
