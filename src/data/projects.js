@@ -147,8 +147,10 @@ export const e6Projects = [
     slug: 'e6-dhcp',
     exam: 'E6',
     number: 1,
-    reportUrl: reports + 'e6-dhcp.pdf',
-    reportLabel: 'Fiche technique E6 PDF',
+    reportUrl: reports + 'e6-dhcp-compte-rendu.pdf',
+    reportLabel: 'Compte rendu technique PDF',
+    ficheUrl: reports + 'e6-dhcp.pdf',
+    ficheLabel: 'Fiche de situation E6 PDF',
     category: 'Épreuve E6 · Administration systèmes & réseaux',
     title: 'Mettre en place un serveur DHCP sous Windows Server 2022',
     summary: 'Déployer et valider un service DHCP dans un environnement virtualisé sous VMware Workstation.',
@@ -170,7 +172,7 @@ export const e6Projects = [
       ['Installer, tester et déployer une solution d’infrastructure réseau', 'Installer le rôle DHCP, configurer l’étendue et déployer l’attribution automatique sur le poste client.'],
       ['Exploiter, dépanner et superviser une solution d’infrastructure réseau', 'Contrôler le bail, diagnostiquer l’attribution des paramètres réseau et vérifier la connectivité.']
     ],
-    evidence: 'La fiche E6 contient le schéma de l’architecture virtuelle, la procédure d’installation et les contrôles DHCP prévus. Les captures de configuration et les résultats de tests pourront compléter la présentation orale.'
+    evidence: 'Le compte rendu technique présente la réalisation du service DHCP et ses contrôles. La fiche de situation complète le dossier avec le contexte, l’architecture virtuelle, les objectifs et les compétences mobilisées.'
   },
   {
     slug: 'e6-samba',
@@ -179,7 +181,7 @@ export const e6Projects = [
     reportUrl: reports + 'e6-samba-compte-rendu.pdf',
     reportLabel: 'Compte rendu technique PDF',
     ficheUrl: reports + 'e6-samba.pdf',
-    ficheLabel: 'Fiche descriptive E6 PDF',
+    ficheLabel: 'Fiche de situation E6 PDF',
     category: 'Épreuve E6 · Administration systèmes & réseaux',
     title: 'Mettre en place un serveur de fichiers Samba sous Debian',
     summary: 'Déployer un partage SMB contrôlé par permissions dans un environnement virtualisé sous VMware Workstation.',
@@ -202,7 +204,7 @@ export const e6Projects = [
       ['Installer, tester et déployer une solution d’infrastructure réseau', 'Installer Samba, créer les comptes et le partage, puis le rendre accessible depuis Windows.'],
       ['Exploiter, dépanner et superviser une solution d’infrastructure réseau', 'Contrôler la syntaxe, le service, les permissions et le comportement d’un utilisateur non autorisé.']
     ],
-    evidence: 'Le compte rendu technique de 19 pages présente l’architecture, le plan d’adressage, l’installation de Debian et Samba, la gestion des utilisateurs et permissions, puis les tests de connectivité, d’accès, de lecture, d’écriture et de refus d’un compte non autorisé.'
+    evidence: 'Le compte rendu technique de 19 pages présente l’architecture, le plan d’adressage, l’installation de Debian et Samba, la gestion des utilisateurs et permissions, puis les tests de connectivité, d’accès, de lecture, d’écriture et de refus d’un compte non autorisé. La fiche de situation complète le dossier avec la mise en situation et les compétences mobilisées.'
   }
 ]
 
