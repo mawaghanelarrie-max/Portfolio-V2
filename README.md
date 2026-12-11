@@ -17,6 +17,7 @@ Puis ouvrir l'URL locale affichée par Vite.
 - Profil
 - Compétences avec barres de progression
 - Projets
+- Fiches E6 : DHCP sous Windows Server 2022 et serveur de fichiers Samba sous Debian
 - Veille technologique
 - Contact
 

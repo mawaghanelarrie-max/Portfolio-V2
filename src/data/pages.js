@@ -1,4 +1,4 @@
-import { projects } from './projects.js'
+import { projects, e6Projects } from './projects.js'
 
 const originalViews = {
   'infrastructure-reseau': 'ProjectNetwork',
@@ -13,7 +13,7 @@ export const pages = [
   { path: '/projets', view: 'Projects', title: 'Projets et dossier E5' },
   { path: '/veille', view: 'Veille', title: 'Veille technologique' },
   { path: '/contact', view: 'Contact', title: 'Contact' },
-  ...projects.map(({ slug, title }) => ({
+  ...[...projects, ...e6Projects].map(({ slug, title }) => ({
     path: '/projets/' + slug,
     view: originalViews[slug] || 'ProjectDetail',
     title,

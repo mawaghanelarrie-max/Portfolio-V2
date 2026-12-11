@@ -1,5 +1,5 @@
 <script setup>
-import { projects, reportHref } from '../data/projects'
+import { projects, e6Projects, reportHref } from '../data/projects'
 </script>
 
 <template>
@@ -10,13 +10,19 @@ import { projects, reportHref } from '../data/projects'
       <h1>Mes réalisations</h1>
 
       <p class="lead">
-        Découvrez les projets réalisés durant ma formation en BTS SIO SISR.
+        Découvrez les projets et fiches professionnelles réalisés durant ma formation en BTS SIO SISR.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container projects-grid">
+
+      <div class="section-heading projects-heading">
+        <p class="eyebrow">Épreuve E5</p>
+        <h2>Projets et dossiers</h2>
+        <p>Les réalisations qui illustrent mes compétences en réseaux, systèmes, virtualisation et support.</p>
+      </div>
 
       <article
         v-for="(project, index) in projects"
@@ -68,6 +74,46 @@ import { projects, reportHref } from '../data/projects'
   </a>
 </div>
       </article>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Épreuve E6</p>
+        <h2>Fiches de réalisations professionnelles</h2>
+        <p>Deux mises en situation d’administration des systèmes et des réseaux, documentées pour la session 2027.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article
+          v-for="project in e6Projects"
+          :key="project.slug"
+          class="project-card e6-card"
+        >
+          <span class="project-category">{{ project.category }}</span>
+          <h2>Fiche E6 n° {{ project.number }} — {{ project.title }}</h2>
+          <p>{{ project.summary }}</p>
+
+          <div class="project-technologies">
+            <span v-for="technology in project.technologies" :key="technology">{{ technology }}</span>
+          </div>
+
+          <div class="project-points">
+            <div v-for="step in project.implementation" :key="step" class="project-point">
+              <span class="check-icon">✓</span>
+              <span>{{ step }}</span>
+            </div>
+          </div>
+
+          <div class="project-actions">
+            <RouterLink :to="'/projets/' + project.slug" class="project-button">Voir la fiche</RouterLink>
+            <a class="project-pdf-button" :href="reportHref(project)" type="application/pdf" :aria-label="'Fiche E6 PDF — ' + project.title">
+              ↓ Fiche E6 PDF
+            </a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 </template>

@@ -133,3 +133,65 @@ export const projects = [
     evidence: 'La version publique reprend les étapes du guide. Un essai avec un utilisateur et un exemple de résultat anonymisé permettraient de documenter la prise en main.'
   }
 ]
+
+export const e6Projects = [
+  {
+    slug: 'e6-dhcp',
+    exam: 'E6',
+    number: 1,
+    reportUrl: reports + 'e6-dhcp.pdf',
+    category: 'Épreuve E6 · Administration systèmes & réseaux',
+    title: 'Mettre en place un serveur DHCP sous Windows Server 2022',
+    summary: 'Déployer et valider un service DHCP dans un environnement virtualisé sous VMware Workstation.',
+    technologies: ['VMware Workstation', 'Windows Server 2022', 'Windows 10', 'DHCP', 'IPv4', 'Host-only'],
+    context: 'L’entreprise MNG souhaite simplifier la configuration réseau de ses postes clients et réduire les erreurs liées à la saisie manuelle des adresses IP. La solution repose sur un serveur Windows Server 2022 et un poste Windows 10 reliés par un réseau privé VMware Host-only.',
+    implementation: [
+      'Créer les deux machines virtuelles et les relier au réseau privé VMware 192.168.50.0/24.',
+      'Attribuer l’adresse fixe 192.168.50.10/24 au serveur Windows Server 2022 et désactiver le DHCP intégré à VMware.',
+      'Installer le rôle DHCP, créer et activer l’étendue 192.168.50.100 à 192.168.50.150, puis configurer le client en attribution automatique.',
+      'Renouveler le bail, contrôler ipconfig /all et tester la connectivité avec un ping vers le serveur.'
+    ],
+    checks: [
+      ['Attribution automatique', 'Le poste Windows 10 obtient une adresse dans l’étendue DHCP et reçoit le masque 255.255.255.0.'],
+      ['Contrôle du bail', 'La console DHCP et la commande ipconfig /all permettent de vérifier le bail attribué au client.'],
+      ['Connectivité', 'Le renouvellement du bail et le ping vers 192.168.50.10 valident le fonctionnement du service.']
+    ],
+    skills: [
+      ['Concevoir une solution d’infrastructure réseau', 'Définir un réseau virtuel isolé, un adressage IPv4 stable et une plage d’adresses adaptée aux clients.'],
+      ['Installer, tester et déployer une solution d’infrastructure réseau', 'Installer le rôle DHCP, configurer l’étendue et déployer l’attribution automatique sur le poste client.'],
+      ['Exploiter, dépanner et superviser une solution d’infrastructure réseau', 'Contrôler le bail, diagnostiquer l’attribution des paramètres réseau et vérifier la connectivité.']
+    ],
+    evidence: 'La fiche E6 contient le schéma de l’architecture virtuelle, la procédure d’installation et les contrôles DHCP prévus. Les captures de configuration et les résultats de tests pourront compléter la présentation orale.'
+  },
+  {
+    slug: 'e6-samba',
+    exam: 'E6',
+    number: 2,
+    reportUrl: reports + 'e6-samba.pdf',
+    category: 'Épreuve E6 · Administration systèmes & réseaux',
+    title: 'Mettre en place un serveur de fichiers Samba sous Debian',
+    summary: 'Déployer un partage SMB contrôlé par permissions dans un environnement virtualisé sous VMware Workstation.',
+    technologies: ['VMware Workstation', 'Debian 13', 'Samba', 'SMB', 'Windows 10', 'Permissions Linux'],
+    context: 'L’entreprise MNG souhaite centraliser ses documents et contrôler les droits d’accès aux fichiers. La solution comprend un serveur Debian 13 hébergeant Samba et un poste Windows 10, reliés au même réseau privé VMware Host-only.',
+    implementation: [
+      'Créer les machines virtuelles et les relier au réseau privé VMware 192.168.60.0/24.',
+      'Configurer le serveur Debian en 192.168.60.10/24 et le client Windows 10 en 192.168.60.20/24.',
+      'Installer Samba, créer le dossier /srv/samba/partage, le groupe partage et un utilisateur autorisé.',
+      'Déclarer le partage dans smb.conf, vérifier la syntaxe avec testparm et démarrer le service smbd.',
+      'Tester depuis Windows la lecture, l’écriture et le refus d’accès d’un utilisateur non autorisé.'
+    ],
+    checks: [
+      ['Accès au partage', 'Le client Windows atteint le chemin \\\\192.168.60.10\\Partage et s’authentifie avec le compte autorisé.'],
+      ['Lecture et écriture', 'Le compte du groupe partage peut lire et créer des fichiers dans le dossier partagé.'],
+      ['Contrôle des permissions', 'Un utilisateur non autorisé est refusé et le service Samba reste contrôlable en cas d’incident.']
+    ],
+    skills: [
+      ['Concevoir une solution d’infrastructure réseau', 'Définir l’architecture virtuelle, l’adressage IPv4 et le périmètre d’un partage de fichiers sécurisé.'],
+      ['Installer, tester et déployer une solution d’infrastructure réseau', 'Installer Samba, créer les comptes et le partage, puis le rendre accessible depuis Windows.'],
+      ['Exploiter, dépanner et superviser une solution d’infrastructure réseau', 'Contrôler la syntaxe, le service, les permissions et le comportement d’un utilisateur non autorisé.']
+    ],
+    evidence: 'La fiche E6 présente le schéma de l’architecture virtuelle, les ressources utilisées, la configuration du partage et les tests SMB prévus. Les captures des permissions et des essais lecture/écriture pourront compléter la preuve.'
+  }
+]
+
+export const allProjects = [...projects, ...e6Projects]

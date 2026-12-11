@@ -228,7 +228,9 @@ main { flex: 1; }
 .article-meta { color: var(--muted); font-size: .93rem; }
 
 .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); align-items: stretch; gap: 1.2rem; }
+.projects-heading { grid-column: 1 / -1; margin-bottom: .2rem; }
 .projects-grid .project-card { display: flex; flex-direction: column; align-items: flex-start; border-top: 2px solid #88364b; }
+.projects-grid .e6-card { border-top-color: #3b6b85; }
 .project-category { color: var(--blue); margin-bottom: .62rem; }
 .project-points { width: 100%; margin-top: 1.15rem; padding-top: .35rem; border-top: 1px solid var(--line); }
 .project-point { display: flex; gap: .6rem; padding: .52rem 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 1rem; }

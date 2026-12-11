@@ -82,10 +82,10 @@ function printReport() {
         </dl>
       </section>
       <section class="dossier-e5">
-        <p class="eyebrow">Épreuve E5</p>
-        <h2>{{ project.documentNote ? 'Lien avec les compétences E5' : 'Compétences mobilisées' }}</h2>
+        <p class="eyebrow">Épreuve {{ project.exam || 'E5' }}</p>
+        <h2>{{ project.documentNote ? 'Lien avec les compétences ' + (project.exam || 'E5') : 'Compétences mobilisées' }}</h2>
         <dl>
-          <div v-for="[title, detail] in project.e5" :key="title">
+          <div v-for="[title, detail] in (project.skills || project.e5)" :key="title">
             <dt>{{ title }}</dt>
             <dd>{{ detail }}</dd>
           </div>
