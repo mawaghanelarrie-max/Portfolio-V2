@@ -1,5 +1,5 @@
 <script setup>
-import { projects, e6Projects, reportHref } from '../data/projects'
+import { projects, e6Projects, reportHref, ficheHref } from '../data/projects'
 </script>
 
 <template>
@@ -108,8 +108,11 @@ import { projects, e6Projects, reportHref } from '../data/projects'
 
           <div class="project-actions">
             <RouterLink :to="'/projets/' + project.slug" class="project-button">Voir la fiche</RouterLink>
-            <a class="project-pdf-button" :href="reportHref(project)" type="application/pdf" :aria-label="'Fiche E6 PDF — ' + project.title">
-              ↓ Fiche E6 PDF
+            <a class="project-pdf-button" :href="reportHref(project)" type="application/pdf" :aria-label="(project.reportLabel || 'Fiche E6 PDF') + ' — ' + project.title">
+              ↓ {{ project.reportLabel || 'Fiche E6 PDF' }}
+            </a>
+            <a v-if="project.ficheUrl" class="project-pdf-button" :href="ficheHref(project)" type="application/pdf" :aria-label="project.ficheLabel + ' — ' + project.title">
+              ↓ {{ project.ficheLabel }}
             </a>
           </div>
         </article>

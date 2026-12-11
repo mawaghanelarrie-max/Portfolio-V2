@@ -1,5 +1,5 @@
 <script setup>
-import { reportHref } from '../data/projects'
+import { reportHref, ficheHref } from '../data/projects'
 
 defineProps({ project: { type: Object, required: true } })
 
@@ -16,9 +16,14 @@ function printReport() {
       <h1>{{ project.title }}</h1>
       <p class="lead">{{ project.summary }}</p>
       <p v-if="project.documentNote" class="document-note">{{ project.documentNote }}</p>
-      <a class="btn primary report-link" :href="reportHref(project)" type="application/pdf">
-        Découvrir le compte rendu PDF
-      </a>
+      <div class="report-actions">
+        <a class="btn primary report-link" :href="reportHref(project)" type="application/pdf">
+          {{ project.reportLabel || 'Découvrir le compte rendu PDF' }}
+        </a>
+        <a v-if="project.ficheUrl" class="btn secondary report-link" :href="ficheHref(project)" type="application/pdf">
+          {{ project.ficheLabel || 'Fiche descriptive PDF' }}
+        </a>
+      </div>
     </div>
   </header>
 
@@ -101,7 +106,7 @@ function printReport() {
 <style scoped>
 .dossier-hero h1 { max-width: 20ch; }
 .document-note { max-width: 68ch; margin: 1rem 0 0; color: var(--muted); line-height: 1.55; }
-.report-link { margin-top: 1.25rem; }
+.report-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
 .dossier-hero .eyebrow { margin-top: 2rem; }
 .case-link, .print-case { color: var(--blue-2, #a5dbf5); font-weight: 650; }
 .case-link { text-decoration: underline; text-underline-offset: .25em; }

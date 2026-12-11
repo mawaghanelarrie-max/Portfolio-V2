@@ -1,9 +1,17 @@
 const reports = 'comptes-rendus/'
 
-export function reportHref(project) {
+function assetHref(path) {
   const revision = import.meta.env.VITE_PORTFOLIO_REVISION
-  const url = import.meta.env.BASE_URL + project.reportUrl
+  const url = import.meta.env.BASE_URL + path
   return revision ? url + '?v=' + revision : url
+}
+
+export function reportHref(project) {
+  return assetHref(project.reportUrl)
+}
+
+export function ficheHref(project) {
+  return assetHref(project.ficheUrl)
 }
 
 export const projects = [
@@ -140,6 +148,7 @@ export const e6Projects = [
     exam: 'E6',
     number: 1,
     reportUrl: reports + 'e6-dhcp.pdf',
+    reportLabel: 'Fiche technique E6 PDF',
     category: 'Épreuve E6 · Administration systèmes & réseaux',
     title: 'Mettre en place un serveur DHCP sous Windows Server 2022',
     summary: 'Déployer et valider un service DHCP dans un environnement virtualisé sous VMware Workstation.',
@@ -167,21 +176,24 @@ export const e6Projects = [
     slug: 'e6-samba',
     exam: 'E6',
     number: 2,
-    reportUrl: reports + 'e6-samba.pdf',
+    reportUrl: reports + 'e6-samba-compte-rendu.pdf',
+    reportLabel: 'Compte rendu technique PDF',
+    ficheUrl: reports + 'e6-samba.pdf',
+    ficheLabel: 'Fiche descriptive E6 PDF',
     category: 'Épreuve E6 · Administration systèmes & réseaux',
     title: 'Mettre en place un serveur de fichiers Samba sous Debian',
     summary: 'Déployer un partage SMB contrôlé par permissions dans un environnement virtualisé sous VMware Workstation.',
-    technologies: ['VMware Workstation', 'Debian 13', 'Samba', 'SMB', 'Windows 10', 'Permissions Linux'],
-    context: 'L’entreprise MNG souhaite centraliser ses documents et contrôler les droits d’accès aux fichiers. La solution comprend un serveur Debian 13 hébergeant Samba et un poste Windows 10, reliés au même réseau privé VMware Host-only.',
+    technologies: ['VMware Workstation', 'Debian 13', 'Samba', 'SMB', 'Windows 11 Pro', 'Permissions Linux'],
+    context: 'L’entreprise MNG souhaite centraliser ses documents et contrôler les droits d’accès aux fichiers. La solution comprend un serveur Debian 13 hébergeant Samba et un poste Windows 11 Professionnel, reliés au même réseau privé VMware.',
     implementation: [
-      'Créer les machines virtuelles et les relier au réseau privé VMware 192.168.60.0/24.',
-      'Configurer le serveur Debian en 192.168.60.10/24 et le client Windows 10 en 192.168.60.20/24.',
+      'Créer les machines virtuelles et les relier au segment LAN isolé E6-SAMBA 192.168.20.0/24.',
+      'Configurer le serveur Debian en 192.168.20.10/24 et le client Windows 11 Pro en 192.168.20.20/24.',
       'Installer Samba, créer le dossier /srv/samba/partage, le groupe partage et un utilisateur autorisé.',
       'Déclarer le partage dans smb.conf, vérifier la syntaxe avec testparm et démarrer le service smbd.',
-      'Tester depuis Windows la lecture, l’écriture et le refus d’accès d’un utilisateur non autorisé.'
+      'Tester depuis Windows la lecture, l’écriture et le refus d’accès d’un utilisateur non autorisé sur le partage SMB.'
     ],
     checks: [
-      ['Accès au partage', 'Le client Windows atteint le chemin \\\\192.168.60.10\\Partage et s’authentifie avec le compte autorisé.'],
+      ['Accès au partage', 'Le client Windows atteint le chemin \\\\192.168.20.10\\Partage et s’authentifie avec le compte autorisé.'],
       ['Lecture et écriture', 'Le compte du groupe partage peut lire et créer des fichiers dans le dossier partagé.'],
       ['Contrôle des permissions', 'Un utilisateur non autorisé est refusé et le service Samba reste contrôlable en cas d’incident.']
     ],
@@ -190,7 +202,7 @@ export const e6Projects = [
       ['Installer, tester et déployer une solution d’infrastructure réseau', 'Installer Samba, créer les comptes et le partage, puis le rendre accessible depuis Windows.'],
       ['Exploiter, dépanner et superviser une solution d’infrastructure réseau', 'Contrôler la syntaxe, le service, les permissions et le comportement d’un utilisateur non autorisé.']
     ],
-    evidence: 'La fiche E6 présente le schéma de l’architecture virtuelle, les ressources utilisées, la configuration du partage et les tests SMB prévus. Les captures des permissions et des essais lecture/écriture pourront compléter la preuve.'
+    evidence: 'Le compte rendu technique de 19 pages présente l’architecture, le plan d’adressage, l’installation de Debian et Samba, la gestion des utilisateurs et permissions, puis les tests de connectivité, d’accès, de lecture, d’écriture et de refus d’un compte non autorisé.'
   }
 ]
 
