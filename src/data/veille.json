@@ -36,6 +36,18 @@
     "oral": "Quand je déclare le commutateur actif, Nautobot peut lancer le test. C’est la réponse du commutateur qui confirme sa mise en service."
   },
   {
+    "date": "2026-12-07",
+    "axis": "Zero Trust & cybersécurité",
+    "source": "Red Hat",
+    "type": "Avis de sécurité",
+    "title": "Ansible Automation Platform 2.7 : protéger la plateforme qui administre le réseau",
+    "url": "https://access.redhat.com/errata/RHSA-2026:109836",
+    "summary": "Red Hat publie une mise à jour des conteneurs d’Ansible Automation Platform 2.7. L’éditeur classe l’avis au niveau « Important » et demande de vérifier que les correctifs antérieurs applicables ont déjà été installés.",
+    "impact": "Un administrateur peut inventorier les versions de sa plateforme d’automatisation, appliquer le correctif en préproduction puis vérifier qu’une tâche de lecture, comme la collecte des versions des commutateurs, aboutit toujours.",
+    "limit": "L’avis vise la plateforme conteneurisée de Red Hat. Il faut identifier le produit et la version utilisés avant de conclure qu’un déploiement Ansible est concerné.",
+    "oral": "Si un outil peut configurer tous mes commutateurs, je dois aussi maintenir cet outil à jour et vérifier après la mise à jour qu’il fait toujours son travail."
+  },
+  {
     "date": "2026-12-04",
     "axis": "Cloud, 5G & 6G",
     "source": "NGMN Alliance",
