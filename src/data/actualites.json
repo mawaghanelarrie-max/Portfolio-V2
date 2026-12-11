@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-10T21:02:40Z",
+  "updatedAt": "2026-12-11T22:09:19Z",
   "sources": [
     {
       "id": "cisco",
       "name": "Cisco France",
       "url": "https://gblogs.cisco.com/fr/",
       "feedUrl": "https://gblogs.cisco.com/fr/feed/",
-      "checkedAt": "2026-12-10T21:02:40Z",
-      "status": "ok"
+      "checkedAt": "2026-12-11T22:09:19Z",
+      "status": "unavailable"
     },
     {
       "id": "cloudflare",
       "name": "Cloudflare",
       "url": "https://blog.cloudflare.com/fr-fr/",
       "feedUrl": "https://blog.cloudflare.com/fr-fr/rss/",
-      "checkedAt": "2026-12-10T21:02:40Z",
+      "checkedAt": "2026-12-11T22:09:19Z",
       "status": "ok"
     },
     {
@@ -22,7 +22,7 @@
       "name": "OVHcloud",
       "url": "https://blog.ovhcloud.com/fr/",
       "feedUrl": "https://blog.ovhcloud.com/fr/feed.xml",
-      "checkedAt": "2026-12-10T21:02:40Z",
+      "checkedAt": "2026-12-11T22:09:19Z",
       "status": "ok"
     },
     {
@@ -30,7 +30,7 @@
       "name": "CERT-FR",
       "url": "https://cert.cyber.gouv.fr/",
       "feedUrl": "https://cert.cyber.gouv.fr/avis/feed/",
-      "checkedAt": "2026-12-10T21:02:40Z",
+      "checkedAt": "2026-12-11T22:09:19Z",
       "status": "ok"
     },
     {
@@ -38,11 +38,71 @@
       "name": "Arcep",
       "url": "https://www.arcep.fr/",
       "feedUrl": "https://www.arcep.fr/actualites/suivre-actualite-regulation-arcep/communiques-de-presse/rss.xml",
-      "checkedAt": "2026-12-10T21:02:40Z",
+      "checkedAt": "2026-12-11T22:09:19Z",
       "status": "ok"
     }
   ],
   "articles": [
+    {
+      "id": "0356ae5f6bf45a848cbe",
+      "sourceId": "cert-fr",
+      "title": "Multiples vulnérabilités dans le noyau Linux de Red Hat (11 décembre 2026)",
+      "summary": "Le CERT-FR signale une ou plusieurs failles dans le noyau Linux de Red Hat. Les risques décrits incluent une exécution de code arbitraire à distance, une élévation de privilèges et un déni de service à distance.",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1735/",
+      "publishedAt": "2026-12-11T00:00:00Z",
+      "category": "Sécurité des infrastructures",
+      "feedFingerprint": "98fd1c82291a8ab235f0",
+      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
+      "responseKind": "source"
+    },
+    {
+      "id": "9ad0efc9322610092eff",
+      "sourceId": "cert-fr",
+      "title": "Multiples vulnérabilités dans le noyau Linux de SUSE (11 décembre 2026)",
+      "summary": "Le CERT-FR signale une ou plusieurs failles dans le noyau Linux de SUSE. Les risques décrits incluent une élévation de privilèges, une atteinte à la confidentialité des données et une atteinte à l'intégrité des données.",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1734/",
+      "publishedAt": "2026-12-11T00:00:00Z",
+      "category": "Sécurité des infrastructures",
+      "feedFingerprint": "be9b65d44bc5aca3822c",
+      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
+      "responseKind": "source"
+    },
+    {
+      "id": "11c1b2613cea1d2e415e",
+      "sourceId": "cert-fr",
+      "title": "Multiples vulnérabilités dans le noyau Linux d'Ubuntu (11 décembre 2026)",
+      "summary": "Le CERT-FR signale une ou plusieurs failles dans le noyau Linux d'Ubuntu. Les risques décrits incluent une exécution de code arbitraire, un déni de service et un problème de sécurité non spécifié par l'éditeur.",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1733/",
+      "publishedAt": "2026-12-11T00:00:00Z",
+      "category": "Sécurité des infrastructures",
+      "feedFingerprint": "ba727a9905be7d615f48",
+      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
+      "responseKind": "source"
+    },
+    {
+      "id": "15f899368dc1c86396f2",
+      "sourceId": "cert-fr",
+      "title": "Multiples vulnérabilités dans Samba (11 décembre 2026)",
+      "summary": "Le CERT-FR signale une ou plusieurs failles dans Samba. Les risques décrits incluent une exécution de code arbitraire à distance, un déni de service à distance et une atteinte à la confidentialité des données.",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1727/",
+      "publishedAt": "2026-12-11T00:00:00Z",
+      "category": "Sécurité des infrastructures",
+      "feedFingerprint": "fb8cdfa2cabf3634493b",
+      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
+      "responseKind": "source"
+    },
+    {
+      "id": "8c2927d8769934a0e4f9",
+      "sourceId": "cert-fr",
+      "title": "Multiples vulnérabilités dans le noyau Linux de Debian LTS (11 décembre 2026)",
+      "summary": "Le CERT-FR signale une ou plusieurs failles dans le noyau Linux de Debian LTS. Les risques décrits incluent une élévation de privilèges, une atteinte à la confidentialité des données et un déni de service.",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1726/",
+      "publishedAt": "2026-12-11T00:00:00Z",
+      "category": "Sécurité des infrastructures",
+      "feedFingerprint": "91679d9cc7a27f0e2726",
+      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
+      "responseKind": "source"
+    },
     {
       "id": "1f026ba6c53416452fa9",
       "sourceId": "arcep",
@@ -66,66 +126,6 @@
       "feedFingerprint": "b0810be7eb40a086e286",
       "response": "Identifier les résolveurs utilisés par les postes et tester la résolution de noms avec le serveur de secours.",
       "responseKind": "sisr"
-    },
-    {
-      "id": "1e660248c6771dfa6202",
-      "sourceId": "cert-fr",
-      "title": "Vulnérabilité dans Cisco Secure Email Gateway (10 décembre 2026)",
-      "summary": "Le CERT-FR signale une ou plusieurs failles dans Cisco Secure Email Gateway. Les risques décrits incluent une exécution de code arbitraire à distance.",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1719/",
-      "publishedAt": "2026-12-10T00:00:00Z",
-      "category": "Sécurité des infrastructures",
-      "feedFingerprint": "86d7bb79221c549cdb34",
-      "response": "Le CERT-FR vise les versions antérieures à 3.13.3-118 et renvoie au bulletin de l’éditeur pour le correctif.",
-      "responseKind": "source"
-    },
-    {
-      "id": "c58ef5f590f1487b9b9c",
-      "sourceId": "cert-fr",
-      "title": "Multiples vulnérabilités dans les produits Fortinet (10 décembre 2026)",
-      "summary": "Le CERT-FR signale une ou plusieurs failles dans les produits Fortinet. Les risques décrits incluent une exécution de code arbitraire à distance, une élévation de privilèges et un déni de service à distance.",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1718/",
-      "publishedAt": "2026-12-10T00:00:00Z",
-      "category": "Sécurité des infrastructures",
-      "feedFingerprint": "afdfb38002e934778e49",
-      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
-      "responseKind": "source"
-    },
-    {
-      "id": "b86f71847aa425850ffb",
-      "sourceId": "cert-fr",
-      "title": "Multiples vulnérabilités dans les produits Palo Alto Networks (10 décembre 2026)",
-      "summary": "Le CERT-FR signale une ou plusieurs failles dans les produits Palo Alto Networks. Les risques décrits incluent une exécution de code arbitraire à distance, un déni de service à distance et une atteinte à la confidentialité des données.",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1716/",
-      "publishedAt": "2026-12-10T00:00:00Z",
-      "category": "Sécurité des infrastructures",
-      "feedFingerprint": "1a343e949bc384ff2073",
-      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
-      "responseKind": "source"
-    },
-    {
-      "id": "d901e7dd0d8374dd6737",
-      "sourceId": "cert-fr",
-      "title": "Multiples vulnérabilités dans HPE Aruba Networking Central On-Premises (COP) (07 décembre 2026)",
-      "summary": "Le CERT-FR signale une ou plusieurs failles dans HPE Aruba Networking Central On-Premises (COP). Les risques décrits incluent une exécution de code arbitraire à distance, une élévation de privilèges et un déni de service à distance.",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1681/",
-      "publishedAt": "2026-12-07T00:00:00Z",
-      "category": "Sécurité des infrastructures",
-      "feedFingerprint": "ca01a07c6f2442f51cf4",
-      "response": "Le CERT-FR vise les versions antérieures à 2.5.8.13 et renvoie au bulletin de l’éditeur pour le correctif.",
-      "responseKind": "source"
-    },
-    {
-      "id": "f0cdb74e2da78f7982ac",
-      "sourceId": "cert-fr",
-      "title": "Multiples vulnérabilités dans le noyau Linux de Debian LTS (04 décembre 2026)",
-      "summary": "Le CERT-FR signale une ou plusieurs failles dans le noyau Linux de Debian LTS. Les risques décrits incluent une élévation de privilèges, une atteinte à la confidentialité des données et un déni de service.",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1679/",
-      "publishedAt": "2026-12-04T00:00:00Z",
-      "category": "Sécurité des infrastructures",
-      "feedFingerprint": "3820bb67a9536b492e15",
-      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
-      "responseKind": "source"
     },
     {
       "id": "018088710e405b6cf3c0",
