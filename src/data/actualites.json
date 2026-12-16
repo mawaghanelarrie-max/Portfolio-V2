@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-11T22:09:19Z",
+  "updatedAt": "2026-12-16T01:23:54Z",
   "sources": [
     {
       "id": "cisco",
       "name": "Cisco France",
       "url": "https://gblogs.cisco.com/fr/",
       "feedUrl": "https://gblogs.cisco.com/fr/feed/",
-      "checkedAt": "2026-12-11T22:09:19Z",
-      "status": "unavailable"
+      "checkedAt": "2026-12-16T01:23:54Z",
+      "status": "ok"
     },
     {
       "id": "cloudflare",
       "name": "Cloudflare",
       "url": "https://blog.cloudflare.com/fr-fr/",
       "feedUrl": "https://blog.cloudflare.com/fr-fr/rss/",
-      "checkedAt": "2026-12-11T22:09:19Z",
+      "checkedAt": "2026-12-16T01:23:54Z",
       "status": "ok"
     },
     {
@@ -22,7 +22,7 @@
       "name": "OVHcloud",
       "url": "https://blog.ovhcloud.com/fr/",
       "feedUrl": "https://blog.ovhcloud.com/fr/feed.xml",
-      "checkedAt": "2026-12-11T22:09:19Z",
+      "checkedAt": "2026-12-16T01:23:54Z",
       "status": "ok"
     },
     {
@@ -30,7 +30,7 @@
       "name": "CERT-FR",
       "url": "https://cert.cyber.gouv.fr/",
       "feedUrl": "https://cert.cyber.gouv.fr/avis/feed/",
-      "checkedAt": "2026-12-11T22:09:19Z",
+      "checkedAt": "2026-12-16T01:23:54Z",
       "status": "ok"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Arcep",
       "url": "https://www.arcep.fr/",
       "feedUrl": "https://www.arcep.fr/actualites/suivre-actualite-regulation-arcep/communiques-de-presse/rss.xml",
-      "checkedAt": "2026-12-11T22:09:19Z",
+      "checkedAt": "2026-12-16T01:23:54Z",
       "status": "ok"
     }
   ],
@@ -123,7 +123,7 @@
       "url": "https://blog.cloudflare.com/fr-fr/1111-withdrawal-from-belgium/",
       "publishedAt": "2026-12-10T11:25:22Z",
       "category": "Réseaux et télécoms",
-      "feedFingerprint": "b0810be7eb40a086e286",
+      "feedFingerprint": "0b6ad6c06786879d3964",
       "response": "Identifier les résolveurs utilisés par les postes et tester la résolution de noms avec le serveur de secours.",
       "responseKind": "sisr"
     },
