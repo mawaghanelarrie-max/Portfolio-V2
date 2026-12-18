@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-16T01:23:54Z",
+  "updatedAt": "2026-12-18T11:28:31Z",
   "sources": [
     {
       "id": "cisco",
       "name": "Cisco France",
       "url": "https://gblogs.cisco.com/fr/",
       "feedUrl": "https://gblogs.cisco.com/fr/feed/",
-      "checkedAt": "2026-12-16T01:23:54Z",
+      "checkedAt": "2026-12-18T11:28:31Z",
       "status": "ok"
     },
     {
@@ -14,7 +14,7 @@
       "name": "Cloudflare",
       "url": "https://blog.cloudflare.com/fr-fr/",
       "feedUrl": "https://blog.cloudflare.com/fr-fr/rss/",
-      "checkedAt": "2026-12-16T01:23:54Z",
+      "checkedAt": "2026-12-18T11:28:31Z",
       "status": "ok"
     },
     {
@@ -22,7 +22,7 @@
       "name": "OVHcloud",
       "url": "https://blog.ovhcloud.com/fr/",
       "feedUrl": "https://blog.ovhcloud.com/fr/feed.xml",
-      "checkedAt": "2026-12-16T01:23:54Z",
+      "checkedAt": "2026-12-18T11:28:31Z",
       "status": "ok"
     },
     {
@@ -30,7 +30,7 @@
       "name": "CERT-FR",
       "url": "https://cert.cyber.gouv.fr/",
       "feedUrl": "https://cert.cyber.gouv.fr/avis/feed/",
-      "checkedAt": "2026-12-16T01:23:54Z",
+      "checkedAt": "2026-12-18T11:28:31Z",
       "status": "ok"
     },
     {
@@ -38,11 +38,23 @@
       "name": "Arcep",
       "url": "https://www.arcep.fr/",
       "feedUrl": "https://www.arcep.fr/actualites/suivre-actualite-regulation-arcep/communiques-de-presse/rss.xml",
-      "checkedAt": "2026-12-16T01:23:54Z",
+      "checkedAt": "2026-12-18T11:28:31Z",
       "status": "ok"
     }
   ],
   "articles": [
+    {
+      "id": "82a313af030d688e0d1f",
+      "sourceId": "cert-fr",
+      "title": "Multiples vulnérabilités dans les produits Cisco (17 décembre 2026)",
+      "summary": "Le CERT-FR signale une ou plusieurs failles dans les produits Cisco. Les risques décrits incluent un déni de service à distance et un contournement de la politique de sécurité.",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1742/",
+      "publishedAt": "2026-12-17T00:00:00Z",
+      "category": "Sécurité des infrastructures",
+      "feedFingerprint": "361c9db169655bbc2963",
+      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
+      "responseKind": "source"
+    },
     {
       "id": "0356ae5f6bf45a848cbe",
       "sourceId": "cert-fr",
@@ -88,18 +100,6 @@
       "publishedAt": "2026-12-11T00:00:00Z",
       "category": "Sécurité des infrastructures",
       "feedFingerprint": "fb8cdfa2cabf3634493b",
-      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
-      "responseKind": "source"
-    },
-    {
-      "id": "8c2927d8769934a0e4f9",
-      "sourceId": "cert-fr",
-      "title": "Multiples vulnérabilités dans le noyau Linux de Debian LTS (11 décembre 2026)",
-      "summary": "Le CERT-FR signale une ou plusieurs failles dans le noyau Linux de Debian LTS. Les risques décrits incluent une élévation de privilèges, une atteinte à la confidentialité des données et un déni de service.",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1726/",
-      "publishedAt": "2026-12-11T00:00:00Z",
-      "category": "Sécurité des infrastructures",
-      "feedFingerprint": "91679d9cc7a27f0e2726",
       "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
       "responseKind": "source"
     },
