@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-18T11:28:31Z",
+  "updatedAt": "2026-12-19T10:53:30Z",
   "sources": [
     {
       "id": "cisco",
       "name": "Cisco France",
       "url": "https://gblogs.cisco.com/fr/",
       "feedUrl": "https://gblogs.cisco.com/fr/feed/",
-      "checkedAt": "2026-12-18T11:28:31Z",
+      "checkedAt": "2026-12-19T10:53:30Z",
       "status": "ok"
     },
     {
@@ -14,7 +14,7 @@
       "name": "Cloudflare",
       "url": "https://blog.cloudflare.com/fr-fr/",
       "feedUrl": "https://blog.cloudflare.com/fr-fr/rss/",
-      "checkedAt": "2026-12-18T11:28:31Z",
+      "checkedAt": "2026-12-19T10:53:30Z",
       "status": "ok"
     },
     {
@@ -22,7 +22,7 @@
       "name": "OVHcloud",
       "url": "https://blog.ovhcloud.com/fr/",
       "feedUrl": "https://blog.ovhcloud.com/fr/feed.xml",
-      "checkedAt": "2026-12-18T11:28:31Z",
+      "checkedAt": "2026-12-19T10:53:30Z",
       "status": "ok"
     },
     {
@@ -30,7 +30,7 @@
       "name": "CERT-FR",
       "url": "https://cert.cyber.gouv.fr/",
       "feedUrl": "https://cert.cyber.gouv.fr/avis/feed/",
-      "checkedAt": "2026-12-18T11:28:31Z",
+      "checkedAt": "2026-12-19T10:53:30Z",
       "status": "ok"
     },
     {
@@ -38,11 +38,35 @@
       "name": "Arcep",
       "url": "https://www.arcep.fr/",
       "feedUrl": "https://www.arcep.fr/actualites/suivre-actualite-regulation-arcep/communiques-de-presse/rss.xml",
-      "checkedAt": "2026-12-18T11:28:31Z",
+      "checkedAt": "2026-12-19T10:53:30Z",
       "status": "ok"
     }
   ],
   "articles": [
+    {
+      "id": "48c228454968f0fc47c6",
+      "sourceId": "arcep",
+      "title": "Fibre optique",
+      "summary": "Financement des réseaux en fibre optique d’initiative publique : l’Arcep publie ses lignes directrices sur le maintien en conditions opérationnelles.",
+      "url": "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/fibre-optique-181226.html",
+      "publishedAt": "2026-12-18T14:24:48Z",
+      "category": "Réseaux et télécoms",
+      "feedFingerprint": "bfe3c9a99f0ffb6717b2",
+      "response": "Vérifier l’état du raccordement du site, mesurer le débit disponible et consigner le résultat dans le dossier réseau.",
+      "responseKind": "sisr"
+    },
+    {
+      "id": "0f6b0cbc88128e070f65",
+      "sourceId": "cert-fr",
+      "title": "Vulnérabilité dans le noyau Linux (DirtyWrap) (18 décembre 2026)",
+      "summary": "Le CERT-FR signale une ou plusieurs failles dans le noyau Linux (DirtyWrap). Les risques décrits incluent une élévation de privilèges.",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1746/",
+      "publishedAt": "2026-12-18T00:00:00Z",
+      "category": "Sécurité des infrastructures",
+      "feedFingerprint": "20a713f947cf9f3860b3",
+      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
+      "responseKind": "source"
+    },
     {
       "id": "82a313af030d688e0d1f",
       "sourceId": "cert-fr",
@@ -88,18 +112,6 @@
       "publishedAt": "2026-12-11T00:00:00Z",
       "category": "Sécurité des infrastructures",
       "feedFingerprint": "ba727a9905be7d615f48",
-      "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
-      "responseKind": "source"
-    },
-    {
-      "id": "15f899368dc1c86396f2",
-      "sourceId": "cert-fr",
-      "title": "Multiples vulnérabilités dans Samba (11 décembre 2026)",
-      "summary": "Le CERT-FR signale une ou plusieurs failles dans Samba. Les risques décrits incluent une exécution de code arbitraire à distance, un déni de service à distance et une atteinte à la confidentialité des données.",
-      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1727/",
-      "publishedAt": "2026-12-11T00:00:00Z",
-      "category": "Sécurité des infrastructures",
-      "feedFingerprint": "fb8cdfa2cabf3634493b",
       "response": "Le CERT-FR renvoie aux bulletins de l’éditeur cités dans l’avis pour identifier les correctifs correspondant aux produits concernés.",
       "responseKind": "source"
     },
@@ -306,18 +318,6 @@
       "feedFingerprint": "7b5be1b2ef3b30939854",
       "response": "L’administrateur peut abonner son outil de supervision aux événements utiles et réduire les interrogations périodiques de l’API du tableau de bord.",
       "responseKind": "source"
-    },
-    {
-      "id": "5f9ae6df644a2587be85",
-      "sourceId": "arcep",
-      "title": "Marché du haut et du très haut débit fixe",
-      "summary": "À fin juin 2026, l’Arcep compte 43,1 millions de locaux raccordables à la fibre sur 45,2 millions en France, soit 95,3 %.",
-      "url": "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/marche-du-haut-et-du-tres-haut-debit-fixe-100926.html",
-      "publishedAt": "2026-09-10T15:15:28Z",
-      "category": "Réseaux et télécoms",
-      "feedFingerprint": "03e8665cd238d14dba32",
-      "response": "Vérifier l’éligibilité de chaque adresse professionnelle avant de planifier un déploiement et conserver une liaison de secours jusqu’au test de réception.",
-      "responseKind": "sisr"
     },
     {
       "id": "2fac25ef7be9507a867e",
